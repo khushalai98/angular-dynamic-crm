@@ -35,7 +35,7 @@
 
                 <!-- Left Side: Title, Subtitle, or Progress Bar -->
                 <div class="billing-info">
-                    <!-- <div [ngClass]="item.isTotal ? 'total-label' : 'item-title'">{{ item.title }}</div> -->
+                    <div [ngClass]="item.isTotal ? 'total-label' : 'item-title'">{{ item.title }}</div>
                     <div class="item-subtitle" *ngIf="item.subtitle">{{ item.subtitle }}</div>
 
                     <div class="progress-container" *ngIf="item.progressValue !== undefined">
