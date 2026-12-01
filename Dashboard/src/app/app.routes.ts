@@ -3,6 +3,8 @@ import { SettingsComponent } from './Pages/settings/settings.component';
 import { WorksspaceComponent } from './Pages/worksspace/worksspace.component';
 import { AddnewuserComponent } from './Pages/addnewuser/addnewuser.component';
 import { LayoutComponent } from './Layout/layout.component';
+import { OverviewComponent } from './overview/overview.component';
+import { DetailsComponent } from './details/details.component';
 
 // import { OverviewComponent } from './overview/overview.component';
 // import { DetailsComponent } from './details/details.component';
@@ -30,6 +32,12 @@ export const routes: Routes = [
     {
         path: 'addnewuser', component: AddnewuserComponent
     },
+      {
+        path: '', component: OverviewComponent, pathMatch:'full'
+    },
+    {
+        path: 'details', component: DetailsComponent
+    }
 
         ]
     }

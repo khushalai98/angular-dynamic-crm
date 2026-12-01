@@ -1,0 +1,926 @@
+/* Small Mobile Devices (up to 320px) */
+@media screen and (max-width: 320px) {
+    #heading {
+        font-style: normal;
+        font-size: 20px;
+        color: black;
+        margin-left: 10px;
+    }
+
+
+
+    :host {
+        display: block;
+        width: 100%;
+    }
+
+    .usage-card {
+        width: 100%;
+        max-width: 460px;
+        box-sizing: border-box;
+        padding: 16px;
+        border-radius: 12px;
+        background: #faf9fd;
+        box-shadow: none;
+        color: #111827;
+        font-family: Roboto, sans-serif;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .heading {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .badge {
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: #f1f1f5;
+        color: #41465a;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .usage-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 26px;
+    }
+
+    .percentage {
+        font-size: 26px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .summary-text {
+        font-size: 16px;
+        color: #667085;
+    }
+
+    .usage-list {
+        display: flex;
+        flex-direction: column;
+        gap: 27px;
+    }
+
+    .usage-item {
+        width: 100%;
+    }
+
+    .item-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .item-name {
+        font-size: 16px;
+        font-weight: 400;
+        color: #111827;
+    }
+
+    .item-value {
+        white-space: nowrap;
+        font-size: 16px;
+        color: #111827;
+    }
+
+    .limit {
+        color: #667085;
+    }
+
+    mat-progress-bar {
+        display: block;
+        height: 8px;
+        border-radius: 5px;
+        overflow: hidden;
+
+        --mdc-linear-progress-active-indicator-color: #0866c6;
+        --mdc-linear-progress-track-color: #e0e3eb;
+    }
+
+
+    .usage-card {
+        padding: 12px;
+    }
+
+    .item-info {
+        gap: 6px;
+    }
+
+    .item-name,
+    .item-value {
+        font-size: 13px;
+    }
+
+    .summary-text {
+        font-size: 13px;
+    }
+}
+
+
+/* Medium Mobile Devices (321px to 480px) */
+@media screen and (min-width: 321px) and (max-width: 480px) {
+    #heading {
+        font-style: normal;
+        font-size: 20px;
+        color: black;
+        margin-left: 10px;
+    }
+
+    :host {
+        display: block;
+        width: 100%;
+    }
+
+    .usage-card {
+        width: 100%;
+        max-width: 460px;
+        box-sizing: border-box;
+        padding: 16px;
+        border-radius: 12px;
+        background: #faf9fd;
+        box-shadow: none;
+        color: #111827;
+        font-family: Roboto, sans-serif;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .heading {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .badge {
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: #f1f1f5;
+        color: #41465a;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .usage-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 26px;
+    }
+
+    .percentage {
+        font-size: 26px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .summary-text {
+        font-size: 16px;
+        color: #667085;
+    }
+
+    .usage-list {
+        display: flex;
+        flex-direction: column;
+        gap: 27px;
+    }
+
+    .usage-item {
+        width: 100%;
+    }
+
+    .item-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .item-name {
+        font-size: 16px;
+        font-weight: 400;
+        color: #111827;
+    }
+
+    .item-value {
+        white-space: nowrap;
+        font-size: 16px;
+        color: #111827;
+    }
+
+    .limit {
+        color: #667085;
+    }
+
+    mat-progress-bar {
+        display: block;
+        height: 7px;
+        border-radius: 10px;
+        overflow: hidden;
+
+        --mdc-linear-progress-active-indicator-color: #0866c6;
+        --mdc-linear-progress-track-color: #e0e3eb;
+    }
+
+
+}
+
+/* Large Mobile Devices (481px to 767px) */
+@media screen and (min-width: 481px) and (max-width: 767px) {
+    #heading {
+        font-style: normal;
+        font-size: 20px;
+        color: black;
+        margin-left: 20px;
+    }
+
+    :host {
+        display: block;
+        width: 100%;
+    }
+
+    .usage-card {
+        width: 100%;
+        max-width: 460px;
+        box-sizing: border-box;
+        padding: 16px;
+        border-radius: 12px;
+        background: #faf9fd;
+        box-shadow: none;
+        color: #111827;
+        font-family: Roboto, sans-serif;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .heading {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .badge {
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: #f1f1f5;
+        color: #41465a;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .usage-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 26px;
+    }
+
+    .percentage {
+        font-size: 26px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .summary-text {
+        font-size: 16px;
+        color: #667085;
+    }
+
+    .usage-list {
+        display: flex;
+        flex-direction: column;
+        gap: 27px;
+    }
+
+    .usage-item {
+        width: 100%;
+    }
+
+    .item-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .item-name {
+        font-size: 16px;
+        font-weight: 400;
+        color: #111827;
+    }
+
+    .item-value {
+        white-space: nowrap;
+        font-size: 16px;
+        color: #111827;
+    }
+
+    .limit {
+        color: #667085;
+    }
+
+    mat-progress-bar {
+        display: block;
+        height: 7px;
+        border-radius: 10px;
+        overflow: hidden;
+
+        --mdc-linear-progress-active-indicator-color: #0866c6;
+        --mdc-linear-progress-track-color: #e0e3eb;
+    }
+
+}
+
+/* Small Tablets (768px to 1024px) */
+@media screen and (min-width: 765px) and (max-width: 1024px) {
+    #heading {
+        font-style: normal;
+        font-size: 20px;
+        color: black;
+        margin-left: 20px;
+    }
+
+    :host {
+        display: block;
+        width: 100%;
+    }
+
+    .usage-card {
+        width: 100%;
+        max-width: 460px;
+        box-sizing: border-box;
+        padding: 16px;
+        border-radius: 12px;
+        background: #faf9fd;
+        box-shadow: none;
+        color: #111827;
+        font-family: Roboto, sans-serif;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .heading {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .badge {
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: #f1f1f5;
+        color: #41465a;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .usage-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 26px;
+    }
+
+    .percentage {
+        font-size: 26px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .summary-text {
+        font-size: 16px;
+        color: #667085;
+    }
+
+    .usage-list {
+        display: flex;
+        flex-direction: column;
+        gap: 27px;
+    }
+
+    .usage-item {
+        width: 100%;
+    }
+
+    .item-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .item-name {
+        font-size: 16px;
+        font-weight: 400;
+        color: #111827;
+    }
+
+    .item-value {
+        white-space: nowrap;
+        font-size: 16px;
+        color: #111827;
+    }
+
+    .limit {
+        color: #667085;
+    }
+
+    mat-progress-bar {
+        display: block;
+        height: 7px;
+        border-radius: 10px;
+        overflow: hidden;
+
+        --mdc-linear-progress-active-indicator-color: #0866c6;
+        --mdc-linear-progress-track-color: #e0e3eb;
+    }
+
+
+}
+
+/* Large Tablets (1025px to 1280px) */
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+    #heading {
+        font-style: normal;
+        font-size: 20px;
+        color: black;
+        margin-left: 20px;
+    }
+
+    :host {
+        display: block;
+        width: 100%;
+    }
+
+    .usage-card {
+        width: 100%;
+        max-width: 460px;
+        box-sizing: border-box;
+        padding: 16px;
+        border-radius: 12px;
+        background: #faf9fd;
+        box-shadow: none;
+        color: #111827;
+        font-family: Roboto, sans-serif;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .heading {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .badge {
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: #f1f1f5;
+        color: #41465a;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .usage-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 26px;
+    }
+
+    .percentage {
+        font-size: 26px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .summary-text {
+        font-size: 16px;
+        color: #667085;
+    }
+
+    .usage-list {
+        display: flex;
+        flex-direction: column;
+        gap: 27px;
+    }
+
+    .usage-item {
+        width: 100%;
+    }
+
+    .item-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .item-name {
+        font-size: 16px;
+        font-weight: 400;
+        color: #111827;
+    }
+
+    .item-value {
+        white-space: nowrap;
+        font-size: 16px;
+        color: #111827;
+    }
+
+    .limit {
+        color: #667085;
+    }
+
+    mat-progress-bar {
+        display: block;
+        height: 7px;
+        border-radius: 10px;
+        overflow: hidden;
+
+        --mdc-linear-progress-active-indicator-color: #0866c6;
+        --mdc-linear-progress-track-color: #e0e3eb;
+    }
+
+
+}
+
+/* Small Laptops (11 to 13 inches) */
+@media screen and (min-width: 1281px) and (max-width: 1366px) {
+    #heading {
+        font-style: normal;
+        font-size: 20px;
+        color: black;
+        margin-left: 20px;
+    }
+
+    :host {
+        display: block;
+        width: 100%;
+    }
+
+    .usage-card {
+        width: 100%;
+        max-width: 460px;
+        box-sizing: border-box;
+        padding: 16px;
+        border-radius: 12px;
+        background: #faf9fd;
+        box-shadow: none;
+        color: #111827;
+        font-family: Roboto, sans-serif;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .heading {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .badge {
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: #f1f1f5;
+        color: #41465a;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .usage-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 26px;
+    }
+
+    .percentage {
+        font-size: 26px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .summary-text {
+        font-size: 16px;
+        color: #667085;
+    }
+
+    .usage-list {
+        display: flex;
+        flex-direction: column;
+        gap: 27px;
+    }
+
+    .usage-item {
+        width: 100%;
+    }
+
+    .item-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .item-name {
+        font-size: 16px;
+        font-weight: 400;
+        color: #111827;
+    }
+
+    .item-value {
+        white-space: nowrap;
+        font-size: 16px;
+        color: #111827;
+    }
+
+    .limit {
+        color: #667085;
+    }
+
+    mat-progress-bar {
+        display: block;
+        height: 7px;
+        border-radius: 10px;
+        overflow: hidden;
+
+        --mdc-linear-progress-active-indicator-color: #0866c6;
+        --mdc-linear-progress-track-color: #e0e3eb;
+    }
+
+
+}
+
+/* Medium Laptops (14 to 15 inches) */
+@media screen and (min-width: 1367px) and (max-width: 1600px) {
+    #heading {
+        font-style: normal;
+        font-size: 20px;
+        color: black;
+        margin-left: 20px;
+        margin-top: 30px;
+    }
+
+    :host {
+        display: block;
+        width: 100%;
+    }
+
+    .usage-card {
+        width: 100%;
+        max-width: 460px;
+        box-sizing: border-box;
+        padding: 16px;
+        border-radius: 12px;
+        background: #faf9fd;
+        box-shadow: none;
+        color: #111827;
+        font-family: Roboto, sans-serif;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .heading {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .badge {
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: #f1f1f5;
+        color: #41465a;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .usage-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 26px;
+    }
+
+    .percentage {
+        font-size: 26px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .summary-text {
+        font-size: 16px;
+        color: #667085;
+    }
+
+    .usage-list {
+        display: flex;
+        flex-direction: column;
+        gap: 27px;
+    }
+
+    .usage-item {
+        width: 100%;
+    }
+
+    .item-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .item-name {
+        font-size: 16px;
+        font-weight: 400;
+        color: #111827;
+    }
+
+    .item-value {
+        white-space: nowrap;
+        font-size: 16px;
+        color: #111827;
+    }
+
+    .limit {
+        color: #667085;
+    }
+
+   :host ::ng-deep mat-progress-bar {
+        display: block;
+        height: 3px;
+        border-radius: 10px;
+        overflow: hidden;
+
+        --mdc-linear-progress-active-indicator-color: #0866c6;
+        --mdc-linear-progress-track-color: #e0e3eb;
+    }
+
+
+}
+
+/* Large Laptops (16 to 17 inches) */
+@media screen and (min-width: 1601px) and (max-width: 1920px) {}
+
+/* Extra Large Screens (18 inches and above) */
+@media screen and (min-width: 1921px) {
+    #heading {
+        font-style: normal;
+        font-size: 20px;
+        color: black;
+        margin-left: 20px;
+        margin-top: 30px;
+    }
+
+    :host {
+        display: block;
+        width: 100%;
+    }
+
+    .usage-card {
+        width: 100%;
+        max-width: 460px;
+        box-sizing: border-box;
+        padding: 16px;
+        border-radius: 12px;
+        background: #faf9fd;
+        box-shadow: none;
+        color: #111827;
+        font-family: Roboto, sans-serif;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .heading {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .badge {
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: #f1f1f5;
+        color: #41465a;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .usage-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 26px;
+    }
+
+    .percentage {
+        font-size: 26px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .summary-text {
+        font-size: 16px;
+        color: #667085;
+    }
+
+    .usage-list {
+        display: flex;
+        flex-direction: column;
+        gap: 27px;
+    }
+
+    .usage-item {
+        width: 100%;
+    }
+
+    .item-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .item-name {
+        font-size: 16px;
+        font-weight: 400;
+        color: #111827;
+    }
+
+    .item-value {
+        white-space: nowrap;
+        font-size: 16px;
+        color: #111827;
+    }
+
+    .limit {
+        color: #667085;
+    }
+
+    :host ::ng-deep mat-progress-bar {
+        display: block;
+        height: 7px;
+        border-radius: 10px;
+        overflow: hidden;
+
+        --mdc-linear-progress-active-indicator-color: #0866c6;
+        --mdc-linear-progress-track-color: #e0e3eb;
+    }
+
+
+}
