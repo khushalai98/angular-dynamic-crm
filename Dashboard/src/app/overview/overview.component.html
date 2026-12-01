@@ -118,4 +118,120 @@
             </mat-card>
         </div>
     </div>
+
+
+
+    <div class="row">
+        <div class="col-lg-4 col-md-6 col-12">
+            <mat-card class="usage-card">
+
+                <div class="card-heading">
+                    <span class="heading">Usage</span>
+                    <span class="badge">+0.2%</span>
+                </div>
+
+                <div class="usage-summary">
+                    <span class="percentage">{{ usage }}%</span>
+                    <span class="summary-text">of allowed capacity</span>
+                </div>
+
+                <div class="usage-list">
+
+                    @for (item of usageItems; track item.name) {
+                    <div class="usage-item">
+
+                        <div class="item-info">
+                            <span class="item-name">{{ item.name }}</span>
+
+                            <span class="item-value">
+                                {{ item.value }} <span class="limit">/{{ item.limit }}{{ item.unit }}</span>
+                            </span>
+                        </div>
+
+                        <mat-progress-bar mode="determinate" [value]="(item.value / item.limit) * 100">
+                        </mat-progress-bar>
+
+                    </div>
+                    }
+
+                </div>
+
+            </mat-card>
+        </div>
+
+
+        <div class="col-lg-4 col-md-6 col-12">
+            <mat-card class="usage-card">
+
+                <div class="card-heading">
+                    <span class="heading">Usage</span>
+                    <span class="badge">+0.2%</span>
+                </div>
+
+                <div class="usage-summary">
+                    <span class="percentage">{{ usage }}%</span>
+                    <span class="summary-text">of allowed capacity</span>
+                </div>
+
+                <div class="usage-list">
+
+                    @for (item of usageItems; track item.name) {
+                    <div class="usage-item">
+
+                        <div class="item-info">
+                            <span class="item-name">{{ item.name }}</span>
+
+                            <span class="item-value">
+                                {{ item.value }} <span class="limit">/{{ item.limit }}{{ item.unit }}</span>
+                            </span>
+                        </div>
+
+                        <mat-progress-bar mode="determinate" [value]="(item.value / item.limit) * 100">
+                        </mat-progress-bar>
+
+                    </div>
+                    }
+
+                </div>
+
+            </mat-card>
+        </div>
+
+
+        <div class="col-lg-4 col-md-6 col-12">
+            <mat-card class="usage-card">
+
+                <div class="card-heading">
+                    <span class="heading">Usage</span>
+                    <span class="badge">+0.2%</span>
+                </div>
+
+                <div class="usage-summary">
+                    <span class="percentage">{{ usage }}%</span>
+                    <span class="summary-text">of allowed capacity</span>
+                </div>
+
+                <div class="usage-list">
+
+                    @for (item of usageItems; track item.name) {
+                    <div class="usage-item">
+
+                        <div class="item-info">
+                            <span class="item-name">{{ item.name }}</span>
+
+                            <span class="item-value">
+                                {{ item.value }} <span class="limit">/{{ item.limit }}{{ item.unit }}</span>
+                            </span>
+                        </div>
+
+                        <mat-progress-bar mode="determinate" [value]="(item.value / item.limit) * 100">
+                        </mat-progress-bar>
+
+                    </div>
+                    }
+
+                </div>
+            </mat-card>
+        </div>
+    </div>
 </div>
