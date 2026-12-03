@@ -12,9 +12,6 @@ export const routes: Routes = [
         path: '', component: LayoutComponent,
     
     children: [
-
-            //  { path: '', component: OverviewComponent },
-            // { path: 'details', component: DetailsComponent },
             { path: 'settings', component: SettingsComponent }
         ]
     }
