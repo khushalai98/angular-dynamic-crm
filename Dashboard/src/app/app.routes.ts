@@ -17,6 +17,9 @@ export const routes: Routes = [
         path: '', component: LayoutComponent,
     
     children: [
+<<<<<<< HEAD
+            { path: 'settings', component: SettingsComponent }
+=======
 
             //  { path: '', component: OverviewComponent },
             // { path: 'details', component: DetailsComponent },
@@ -39,6 +42,7 @@ export const routes: Routes = [
         path: 'details', component: DetailsComponent
     }
 
+>>>>>>> 24dd330e669145eee53c9f920f0082fe14ce3e7a
         ]
     }
 ];
