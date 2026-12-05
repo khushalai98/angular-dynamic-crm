@@ -1,9 +1,8 @@
 <app-navsetting></app-navsetting>
 
 <div class="container-fluid">
-
     <div class="header-plan-card mt-4">
-        <mat-card appearance="outlined">
+        <mat-card appearance="outlined" class="compare-plan">
             <mat-card-header>
                 <mat-card-title>
                     <h4 class="mb-1 fw-medium p-2">This workspace is currently on free plan</h4>
@@ -21,20 +20,18 @@
     </div>
     <br>
 
-
-    <div class="row billing-section-row mt-4">
-        <div class="col-4 billing-text">
+    <div class="row billing-section-row g-4 mt-4">
+        <div class="col-12 col-md-4 billing-text">
             <h6>Billing</h6>
-            <p>Overview of current billing cycle based on fixed and on-demand charges.</p>
+            <p class="text-secondary">Overview of current billing cycle based on fixed and on-demand charges.</p>
         </div>
-        <div class="col-2"></div>
-
-        <div class="col-6 billing-table">
+        <!-- <div class="col-2"></div> -->
+        <div class="col-12 col-md-8 billing-table">
 
             <div *ngFor="let item of billingItems" class="billing-row" [ngClass]="{'total-row': item.isTotal}">
 
                 <!-- Left Side: Title, Subtitle, or Progress Bar -->
-                <div class="billing-info">
+                <div class="billing-info" style="min-width: 0;">
                     <div [ngClass]="item.isTotal ? 'total-label' : 'item-title'">{{ item.title }}</div>
                     <div class="item-subtitle" *ngIf="item.subtitle">{{ item.subtitle }}</div>
 
@@ -48,7 +45,7 @@
                 </div>
 
                 <!-- Right Side: Price -->
-                <div class="billing-price" [ngClass]="{'total-price': item.isTotal}">
+                <div class="billing-price flex-shrink-0" [ngClass]="{'total-price': item.isTotal}">
                     <mat-icon class="dollar-icon">attach_money</mat-icon>
                     <span>{{ item.price }}</span>
                 </div>
@@ -62,18 +59,17 @@
     <mat-divider class="my-4"></mat-divider>
 
     <div class="row cost-spend-row mt-4 mb-4">
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             <h6>Cost spend control</h6>
             <p>Set hard caps for on-demand charges.</p>
         </div>
-        <div class="col-2"></div>
-
-        <div class="col-6">
+        <!-- <div class="col-2"></div> -->
+        <div class="col-12 col-md-8">
             <div [formGroup]="spendControlForm">
 
                 <!-- Top sub-row for Spinner (left) and Toggle (right) -->
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="spend-progress-indicator d-flex align-items-center gap-3">
+                    <div class="spend-progress-indicator d-flex align-items-center gap-3 flex-grow-1">
                         <mat-spinner diameter="32" mode="determinate" [value]="62.2"
                             class="custom-spinner"></mat-spinner>
                         <div class="progress-text-group">
@@ -82,20 +78,20 @@
                         </div>
                     </div>
 
-                    <div class="spend-toggle">
+                    <div class="spend-toggle flex-shrink-0">
                         <mat-slide-toggle formControlName="isEnabled" color="primary"></mat-slide-toggle>
                     </div>
                 </div>
 
                 <!-- Inputs Row (Amount and Email side-by-side) -->
                 <div class="row g-3 mb-3">
-                    <div class="col-md-4">
+                    <div class="col-md-4" style="min-width: 0;">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>Set amount ($)</mat-label>
                             <input matInput type="number" formControlName="amount">
                         </mat-form-field>
                     </div>
-                    <div class="col-md-8">
+                    <div class="col-md-8" style="min-width: 0;">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>Provide email for notifications</mat-label>
                             <input matInput type="email" placeholder="admin@company.com" formControlName="email">
@@ -125,7 +121,7 @@
         </div>
 
         <div class="col-8">
-            <div class="container mt-5">
+           
                 <mat-card class="addon-card" [formGroup]="addonForm">
 
                     <!-- Main Content Area -->
@@ -142,7 +138,7 @@
                     <!-- Footer Section with Light Grey Background -->
                     <div class="card-footer-section">
                         <mat-slide-toggle formControlName="isActivated" color="primary"
-                            class="custom-toggle"></mat-slide-toggle>
+                            class="custom-toggle"><span class="activate-label">Activate</span></mat-slide-toggle>
 
                         <span class="learn-more-btn" (click)="onLearnMore()">
                             <span>Learn more</span>
@@ -151,12 +147,9 @@
                     </div>
 
                 </mat-card>
-            </div>
 
             <br>
-            <mat-card appearance="outlined" class="addon-card">
-
-                <!-- Main Content Area -->
+            <mat-card appearance="outlined" class="addon-card" [formGroup]="addonForm">
                 <mat-card-content class="card-body-content">
                     <div class="price-tag">$25.00/month</div>
                     <mat-card-title class="addon-title">Advanced bot protection</mat-card-title>

@@ -1,9 +1,16 @@
  
+ .header-plan-card{
+  background-color: white !important;
+  border-color: oklch(92.8% .006 264.531);
+  border: none;
+ }
+ 
  .billing-section-row{
-    display: flex;
+    flex-wrap: wrap; 
+    min-width: 0;
     justify-content: space-between;
     align-items: flex-start;
-    width: 100%; // provides full width to template
+    // width: 100%; // provides full width to template
 
  }
 
@@ -37,6 +44,7 @@
 }
 
 .billing-info {
+  min-width: 0;
   flex: 1;
   padding-right: 16px;
 }
@@ -73,6 +81,7 @@ mat-progress-bar {
   font-weight: 600;
   color: #0f172a;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .total-price {
@@ -121,7 +130,7 @@ mat-divider {
   border: 1px solid #e2e8f0 !important;
   border-radius: 12px !important;
   box-shadow: none !important;
-  overflow: hidden;
+  overflow: visible;
 
   .card-body-content {
     padding: 24px !important;
@@ -136,7 +145,7 @@ mat-divider {
   .addon-title {
     font-size: 15px;
     font-weight: 600;
-    color: #0f172a;
+    // color: #0f172a;
     margin-bottom: 8px;
   }
 
@@ -204,3 +213,16 @@ mat-divider {
     }
   }
 }
+
+// .spend-progress-indicator{
+//   min-width: 0;
+//   flex: 1;
+// }
+
+// .spend-toggle{
+//   flex-shrink: 0;
+// }
+
+// .col-md-4, .col-md-8, .mat-mdc-form-field{
+//   min-width: 0; max-width: 100%;
+// }
