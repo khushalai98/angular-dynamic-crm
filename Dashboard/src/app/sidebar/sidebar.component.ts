@@ -6,7 +6,6 @@ import {
   Output,
   EventEmitter
 } from '@angular/core';
-
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -15,7 +14,6 @@ import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-
 import {
   WorkshopComponent,
   Workspace
@@ -40,7 +38,6 @@ import {
 export class SidebarComponent implements OnInit {
 
   @Output() closeSidebar = new EventEmitter<void>();
-
   private dialog = inject(MatDialog);
   private platformId = inject(PLATFORM_ID);
 
@@ -74,7 +71,6 @@ export class SidebarComponent implements OnInit {
       if (theme === 'light' || theme === 'dark' || theme === 'system') {
         this.selectedTheme = theme;
       }
-
       this.applyTheme();
     }
   }
@@ -82,16 +78,13 @@ export class SidebarComponent implements OnInit {
   toggleWorkspaces() {
     this.showWorkspaces = !this.showWorkspaces;
   }
-
   selectWorkspace(name: string) {
     this.selectedWorkspace = name;
     this.showWorkspaces = false;
   }
-
   closeSidebarMenu() {
     this.closeSidebar.emit();
   }
-
   openAddWorkspace() {
     if (this.workspaces.length >= 9) return;
 
