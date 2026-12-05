@@ -1,45 +1,47 @@
 /* Container for the navigation tabs */
-.breadcrumb {
+.breadcrumb-tabs {
   display: flex;
   list-style: none;
   padding: 0;
   margin: 0;
   gap: 24px;
-  border-bottom: 1px solid #e5e7eb; /* Light gray line running across */
+  border-bottom: 1px solid #e5e7eb;
 }
 
 /* Individual list items */
-.breadcrumb li {
+.breadcrumb-tabs li {
   margin: 0;
 }
 
 /* Style for the links */
-.breadcrumb a {
-  display: inline-block;
-  padding: 8px 4px;
+.breadcrumb-tabs a {
+  display: block;
+  padding: 8px 4px 9px;
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
   color: #4b5563; /* Inactive text color */
-  position: relative;
+  // position: relative;
   // border-bottom: 3px solid transparent; 
   // margin-bottom: -1px; 
+  // transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 /* Hover state */
-.breadcrumb a:hover {
-  color: #111827;
+.breadcrumb-tabs a:hover {
+  background-color: #f3f4f6;
+  // color: #111827;
+  // font-weight: 600;
+  // border-bottom-color: #0284c7;
 }
 
 /* Active tab style applied by routerLinkActive="active" */
-.breadcrumb a.active {
-  color: #0f172a; /* Active text color */
-  font-weight: 600;
+.breadcrumb-tabs a.active {
   border-bottom: 3px solid #0284c7; /* The blue line effect */
 }
 
 @media screen and (max-width: 277px) {
-  .breadcrumb-container {
+  .breadcrumb-tabs {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -48,7 +50,7 @@
   }
 
   /* Optional: hides scrollbar across browsers */
-  .breadcrumb-container::-webkit-scrollbar {
+  .breadcrumb-tabs::-webkit-scrollbar {
     display: none;
   }
 }
