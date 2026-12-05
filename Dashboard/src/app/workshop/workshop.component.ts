@@ -114,10 +114,7 @@ export class WorkshopComponent {
 
   goBack(): void {
     this.dialogRef.close();
-  }
-
-
-  
+  }  
 }
 
 

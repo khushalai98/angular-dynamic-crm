@@ -1,13 +1,57 @@
 @use '@angular/material' as mat;
 
-// Custom Theming for Angular Material
-// For more information: https://material.angular.io/guide/theming
 
-// Plus imports for other components in your app.
+/* DARK THEME */
+html.dark-theme,
+html.dark-theme body {
+  background: #111827;
+  color: #ffffff;
+}
 
-// Include the common styles for Angular Material. We include this here so that you only
-// have to load a single css file for Angular Material in your app.
-// Be sure that you only ever include this mixin once!
+/* Layout */
+html.dark-theme .app-layout,
+html.dark-theme .main-content {
+  background: #111827;
+  color: #ffffff;
+}
+
+/* Sidebar */
+html.dark-theme .sidebar {
+  background: #111827;
+  color: #ffffff;
+}
+
+html.dark-theme .sidebar strong,
+html.dark-theme .sidebar small,
+html.dark-theme .sidebar p,
+html.dark-theme .sidebar span,
+html.dark-theme .sidebar a,
+html.dark-theme .sidebar mat-icon {
+  color: #ffffff;
+}
+
+/* Workspace dropdown */
+html.dark-theme .workspace-dropdown {
+  background: #1f2937;
+  color: #ffffff;
+}
+
+/* Material menu */
+html.dark-theme .mat-mdc-menu-panel {
+  background: #1f2937;
+}
+
+html.dark-theme .mat-mdc-menu-item,
+html.dark-theme .mat-mdc-menu-item .mat-icon {
+  color: #ffffff;
+}
+
+
+
+
+
+
+
 @include mat.core();
 
 // Define the theme object.

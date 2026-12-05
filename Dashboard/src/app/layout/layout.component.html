@@ -1,7 +1,52 @@
 <div class="app-layout">
-  <app-sidebar></app-sidebar>
+    <!-- Tablet / Mobile Header -->
+    <header class="mobile-header">
+        <div class="header-left">
+            <button mat-icon-button type="button"
+                class="menu-button"
+                aria-label="Open sidebar"
+                (click)="toggleSidebar()">
+                <mat-icon>menu</mat-icon>
+            </button>
+            <span class="header-logo">DA</span>
+            <span class="header-workspace">Data Analytics</span>
+        </div>
+        <!-- Emma Stone Profile -->
+     <button mat-button type="button" class="header-profile"
+    [matMenuTriggerFor]="headerProfileMenu">
+    <span class="header-avatar">ES</span>
+</button>
+<mat-menu #headerProfileMenu="matMenu">
+    <button mat-menu-item disabled>
+        emma.stone&#64;acme.com
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item [matMenuTriggerFor]="headerThemeMenu">
+        <mat-icon>palette</mat-icon>
+        Theme
+    </button>
+</mat-menu>
+<mat-menu #headerThemeMenu="matMenu">
+    <button mat-menu-item (click)="setTheme('light')">Light</button>
+    <button mat-menu-item (click)="setTheme('dark')">Dark</button>
+    <button mat-menu-item (click)="setTheme('system')">System</button>
+</mat-menu>
+    </header>
 
-  <main class="main-content">
-    <router-outlet></router-outlet>
-  </main>
+    <!-- Sidebar -->
+    <app-sidebar
+        [class.sidebar-open]="sidebarOpen"
+        (closeSidebar)="closeSidebar()">
+    </app-sidebar>
+
+    <!-- Overlay -->
+    @if (sidebarOpen) {
+        <div class="sidebar-overlay" (click)="closeSidebar()"></div>
+    }
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <router-outlet></router-outlet>
+    </main>
+
 </div>
