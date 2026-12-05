@@ -1,5 +1,13 @@
-import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import {
+  Component,
+  inject,
+  OnInit,
+  PLATFORM_ID,
+  Output,
+  EventEmitter
+} from '@angular/core';
+
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,21 +15,40 @@ import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { WorkshopComponent, Workspace } from '../workshop/workshop.component';
+
+import {
+  WorkshopComponent,
+  Workspace
+} from '../workshop/workshop.component';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, MatIconModule, MatButtonModule, MatListModule,
-    MatMenuModule, MatDividerModule, MatDialogModule],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    MatIconModule,
+    MatButtonModule,
+    MatListModule,
+    MatMenuModule,
+    MatDividerModule,
+    MatDialogModule
+  ],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss'
 })
 export class SidebarComponent implements OnInit {
 
+  @Output() closeSidebar = new EventEmitter<void>();
+
+  private dialog = inject(MatDialog);
+  private platformId = inject(PLATFORM_ID);
+
   showWorkspaces = false;
   workspaces: Workspace[] = [];
+
   selectedTheme: 'light' | 'dark' | 'system' = 'light';
+  selectedWorkspace = 'Data Analytics';
 
   menuItems = [
     { name: 'Overview', icon: 'home', path: '/' },
@@ -30,60 +57,50 @@ export class SidebarComponent implements OnInit {
   ];
 
   shortcuts = [
-    { name: 'Add new user', icon: 'person_add', path: '/add-user' },
-    { name: 'Workspace usage', icon: 'analytics', path: '/workspace-usage' },
-    { name: 'Cost spend control', icon: 'account_balance', path: '/cost-spend-control' }
+    { name: 'Add new user', icon: 'person_add', path: '/addnewuser' },
+    { name: 'Workspace usage', icon: 'analytics', path: '/worksspace' },
+    { name: 'Cost spend control', icon: 'account_balance', path: '/settings' }
   ];
 
-  constructor(
-    private dialog: MatDialog,
-    @Inject(PLATFORM_ID) private platformId: object
-  ) { }
+  ngOnInit() {
+    if (isPlatformBrowser(this.platformId)) {
 
-  ngOnInit(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-
-    try {
       this.workspaces = JSON.parse(
         localStorage.getItem('workspaces') || '[]'
       );
-    } catch {
-      this.workspaces = [];
+
+      const theme = localStorage.getItem('app-theme');
+
+      if (theme === 'light' || theme === 'dark' || theme === 'system') {
+        this.selectedTheme = theme;
+      }
+
+      this.applyTheme();
     }
-
-    const theme = localStorage.getItem('app-theme');
-
-    if (theme === 'light' || theme === 'dark' || theme === 'system') {
-      this.selectedTheme = theme;
-    }
-
-    this.applyTheme();
   }
 
-  toggleWorkspaces(): void {
+  toggleWorkspaces() {
     this.showWorkspaces = !this.showWorkspaces;
   }
 
-  selectWorkspace(name: string): void {
-    console.log(name);
+  selectWorkspace(name: string) {
+    this.selectedWorkspace = name;
     this.showWorkspaces = false;
   }
 
-  openAddWorkspace(): void {
-    this.showWorkspaces = false;
+  closeSidebarMenu() {
+    this.closeSidebar.emit();
+  }
 
-    if (this.workspaces.length >= 10) {
-      return;
-    }
+  openAddWorkspace() {
+    if (this.workspaces.length >= 9) return;
 
     this.dialog.open(WorkshopComponent, {
       width: '820px',
       maxWidth: '95%',
-      maxHeight: '90vh',
       data: { workspaceCount: this.workspaces.length }
     }).afterClosed().subscribe((workspace: Workspace | undefined) => {
+
       if (workspace) {
         this.workspaces.push(workspace);
 
@@ -94,30 +111,31 @@ export class SidebarComponent implements OnInit {
           );
         }
       }
+
     });
   }
 
-  setTheme(theme: 'light' | 'dark' | 'system'): void {
+  setTheme(theme: 'light' | 'dark' | 'system') {
     this.selectedTheme = theme;
 
     if (isPlatformBrowser(this.platformId)) {
       localStorage.setItem('app-theme', theme);
-      this.applyTheme();
     }
+
+    this.applyTheme();
   }
 
-  applyTheme(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
+  applyTheme() {
+    if (isPlatformBrowser(this.platformId)) {
+
+      const dark =
+        this.selectedTheme === 'dark' ||
+        (
+          this.selectedTheme === 'system' &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches
+        );
+
+      document.documentElement.classList.toggle('dark-theme', dark);
     }
-
-    const dark =
-      this.selectedTheme === 'dark' ||
-      (
-        this.selectedTheme === 'system' &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches
-      );
-
-    document.documentElement.classList.toggle('dark-theme', dark);
   }
 }
