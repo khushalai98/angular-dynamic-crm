@@ -1,11 +1,4 @@
-import {
-  Component,
-  inject,
-  OnInit,
-  PLATFORM_ID,
-  Output,
-  EventEmitter
-} from '@angular/core';
+import { Component, inject, OnInit, PLATFORM_ID, Output, EventEmitter } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
