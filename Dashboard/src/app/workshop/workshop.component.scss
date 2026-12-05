@@ -1,37 +1,35 @@
+
 :host {
   display: block;
-  font-family: Arial, sans-serif;
-}
-
-h2[mat-dialog-title] {
-  margin-bottom: 8px;
-  font-size: 22px;
-  font-weight: 500;
-}
-
-mat-dialog-content {
+  width: 100%;
+  color: #202124;
   box-sizing: border-box;
-  padding-top: 8px;
-  max-height: 75vh;
-  overflow-y: auto;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 .subtitle {
-  margin-bottom: 22px;
-  color: #64748b;
   font-size: 14px;
+  color: #444;
+  margin: 0 0 24px;
   line-height: 1.5;
 }
 
-.form-row {
-  display: flex;
-  gap: 16px;
+form {
+  width: 100%;
 }
 
-.form-row mat-form-field {
-  flex: 1;
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
   width: 100%;
-  min-width: 0;
+}
+
+mat-form-field {
+  width: 100%;
 }
 
 .full-width {
@@ -40,125 +38,159 @@ mat-dialog-content {
 }
 
 .config-title {
-  margin: 18px 0 12px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
+  margin: 22px 0 14px;
+  color: #303030;
 }
 
+/* Performance cards */
 .performance-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
 }
 
 .performance-card {
-  box-sizing: border-box;
+  min-width: 0;
+  min-height: 80px;
+  padding: 14px 12px;
+  border: 1px solid #d2d2d8;
+  border-radius: 13px;
   display: flex;
-  flex: 1 1 200px;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  min-width: 0;
-  padding: 12px 8px;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
   cursor: pointer;
-}
+  background: transparent;
+  transition: 0.2s ease;
 
-.performance-card.selected {
-  border-color: #2563eb;
-  background: #f8faff;
-}
+  &:hover {
+    border-color: #777;
+  }
 
-.performance-card mat-radio-button {
-  min-width: 0;
-}
+  &.selected {
+    border: 1px solid #3886b8;
+    background: #f8fbff;
+  }
 
-.performance-name,
-.performance-details {
-  display: block;
-  white-space: normal;
+  mat-radio-button {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 .performance-name {
-  font-size: 13px;
+  display: block;
+  font-size: 14px;
   font-weight: 500;
+  color: #252525;
+  margin-bottom: 5px;
 }
 
 .performance-details {
-  margin-top: 5px;
-  color: #64748b;
+  display: block;
   font-size: 12px;
+  color: #555;
 }
 
 .recommended {
-  flex-shrink: 0;
-  padding: 4px 7px;
-  border-radius: 12px;
-  background: #dbeafe;
-  color: #1d4ed8;
-  font-size: 10px;
+  font-size: 11px;
+  color: #23639b;
+  background: #e2efff;
+  padding: 5px 9px;
+  border-radius: 15px;
+  white-space: nowrap;
+  margin-left: 5px;
 }
 
 .dialog-actions {
   display: flex;
-  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
-  margin-top: 24px;
-  padding-bottom: 8px;
-}
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding-bottom: 4px;
 
-/* Option select karne par layout stable rahe */
-.performance-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  align-items: stretch;
-}
-
-.performance-card {
-  box-sizing: border-box;
-  min-width: 0;
-  height: 100%;
-}
-
-.performance-card.selected {
-  border: 1px solid #2563eb;
-  background: #f8faff;
-}
-
-@media (max-width: 600px) {
-  .performance-options {
-    grid-template-columns: 1fr;
+  button {
+    min-width: 110px;
+    border-radius: 25px;
   }
 }
 
+/* Tablet: 768px to 1024px */
+@media (max-width: 1024px) {
+  .form-row {
+    gap: 16px;
+  }
 
+  .performance-options {
+    gap: 12px;
+  }
+
+  .performance-card {
+    padding: 12px 8px;
+  }
+
+  .recommended {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+}
+
+/* Mobile: up to 600px */
 @media (max-width: 600px) {
-  h2[mat-dialog-title] {
-    font-size: 19px;
+  .subtitle {
+    font-size: 13px;
+    margin-bottom: 18px;
   }
 
   .form-row {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 0;
   }
 
   .performance-options {
-    flex-direction: column;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .performance-card {
-    flex-basis: auto;
-    width: 100%;
+    min-height: 72px;
+    padding: 12px;
   }
 
+  .performance-name {
+    font-size: 13px;
+  }
+
+  .performance-details {
+    font-size: 11px;
+  }
+
+  .dialog-actions {
+    gap: 8px;
+    margin-top: 20px;
+
+    button {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
   .recommended {
-    white-space: normal;
+    font-size: 9px;
+    padding: 4px 5px;
   }
 
-  .dialog-actions button {
-    min-height: 40px;
+  .performance-card {
+    padding: 10px 8px;
+  }
+
+  .config-title {
+    font-size: 14px;
   }
 }
