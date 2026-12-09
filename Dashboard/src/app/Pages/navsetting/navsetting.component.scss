@@ -1,4 +1,12 @@
 /* Container for the navigation tabs */
+h3.page-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: #111827;
+}
+
 .breadcrumb-tabs {
   display: flex;
   list-style: none;

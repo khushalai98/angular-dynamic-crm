@@ -217,3 +217,51 @@ app-sidebar {
   background: #29365b;
   color: #ffffff;
 }
+
+/* Small Mobile Devices (up to 320px) */
+@media screen and (max-width: 320px) {
+  main.main-content{
+    margin: 0;
+    
+  }
+}
+
+// /* Medium Mobile Devices (321px to 480px) */
+// @media screen and (min-width: 321px) and (max-width: 479px) {}
+
+// added to adjust scrollbar on bredcrump
+@media screen and (min-width: 321px) and (max-width: 365px) {}
+
+// added to adjust responsiveness
+@media screen and (min-width:366px) and (max-width: 639px) {
+
+  
+}
+
+
+/* Large Mobile Devices (481px to 767px) */
+@media screen and (min-width: 640px) and (max-width: 767px) {
+
+
+}
+
+/* Small Tablets (768px to 1024px) - Fixed from 765px to 768px */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+
+ 
+}
+
+/* Large Tablets (1025px to 1280px) */
+@media screen and (min-width: 1025px) {}
+
+/* Small Laptops (11 to 13 inches) */
+@media screen and (min-width: 1281px) and (max-width: 1366px) {}
+
+/* Medium Laptops (14 to 15 inches) */
+@media screen and (min-width: 1367px) and (max-width: 1600px) {}
+
+/* Large Laptops (16 to 17 inches) */
+@media screen and (min-width: 1601px) and (max-width: 1920px) {}
+
+/* Extra Large Screens (18 inches and above) */
+@media screen and (min-width: 1921px) {}

@@ -38,15 +38,14 @@
                 <div class="col-6">
                     <mat-form-field floatLabel="auto" hideRequiredMarker appearance="outline" class="w-100">
                         <mat-label>Role </mat-label>
-                        <mat-select value="member">
+                        <mat-select value="member" [disabled]="true">
                             <mat-option value="admin">Admin</mat-option>
                             <mat-option value="member">Member</mat-option>
                             <mat-option value="guest">Guest</mat-option>
                         </mat-select>
-
                     </mat-form-field>
 
-                    <mat-hint>Roles can only be changed by system admin.</mat-hint>
+                    <mat-hint >Roles can only be changed by system admin.</mat-hint>
 
                     <div class="col-12 d-flex justify-content-end">
                         <button class="sett-btn" mat-flat-button>Save Settings</button>
@@ -112,14 +111,16 @@
 
     <div class="row danger-zone-row">
         <div class="col-4 danger-text">
-            <h4 class="mat-h4">Danger zone</h4>
+            <h6 class="mat-h6 ">Danger zone</h6>
             <p class="mat-body-medium text-secondary">
                 Manage general workspace. Contact system admin for more information.
-            </p>
+            </p> 
+
             <a href="#" target="_blank" class="learn-more-link">
                 Learn more <mat-icon fontIcon="open_in_new"></mat-icon>
             </a>
-        </div>
+        </div><br>
+
         <div class="col-8 workspace-card">
             <mat-card class="leave-workspace-card">
                 <mat-card-content class="leave-card-row">

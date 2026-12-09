@@ -4,7 +4,8 @@ import { WorksspaceComponent } from './Pages/worksspace/worksspace.component';
 import { AddnewuserComponent } from './Pages/addnewuser/addnewuser.component';
 import { OverviewComponent } from './overview/overview.component';
 import { DetailsComponent } from './details/details.component';
-import { LayoutComponent } from './layout/layout.component';
+import { MembersComponent } from './Pages/members/members.component';
+import { LayoutComponent } from './Layout/layout.component';
 export const routes: Routes = [
 
     {
@@ -28,9 +29,14 @@ export const routes: Routes = [
             },
             {
                 path: 'details', component: DetailsComponent
-            }
+            },
+           
 
         ]
-    }
+    },
+
+            {
+                path: 'members', component: MembersComponent
+            },
 ];
 

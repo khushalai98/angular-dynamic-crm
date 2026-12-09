@@ -134,18 +134,36 @@ mat-divider {
 
 }
 
-.noti-form {
-  .usage-content{
-    
-  }
-}
-
-
 /* Small Mobile Devices (up to 320px) */
 @media screen and (max-width: 320px) {
-  .personal-form .col-6{
-    display: inline;
-    width: 100%;
+
+  .personal-form {
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+
+      .col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        width: 100%;
+        padding: 0;
+      }
+
+      .col-12 {
+        padding: 0;
+      }
+    }
+  }
+
+  mat-hint {
+    text-align: start;
   }
 
   .personal-info-div {
@@ -155,10 +173,6 @@ mat-divider {
   }
 
   .personal-text {
-    display: inline;
-  }
-
-  .personal-form {
     display: inline;
   }
 
@@ -175,13 +189,15 @@ mat-divider {
     display: inline;
   }
 
-  .noti-sett{
+  .noti-sett {
     display: inline;
   }
-  .noti-text{
+
+  .noti-text {
     display: inline;
   }
-  .noti-form{
+
+  .noti-form {
     display: inline;
   }
 
@@ -193,10 +209,33 @@ mat-divider {
 // added to adjust scrollbar on bredcrump
 @media screen and (min-width: 321px) and (max-width: 365px) {
 
+  .personal-form {
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
 
-  .personal-form .col-6{
-    display: inline;
-    width: 100%;
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+
+      .col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        width: 100%;
+        padding: 0;
+      }
+
+      .col-12 {
+        padding: 0;
+      }
+    }
+  }
+
+  mat-hint {
+    text-align: start;
   }
 
   .personal-info-div {
@@ -206,10 +245,6 @@ mat-divider {
   }
 
   .personal-text {
-    display: inline;
-  }
-
-  .personal-form {
     display: inline;
   }
 
@@ -226,13 +261,15 @@ mat-divider {
     display: inline;
   }
 
-  .noti-sett{
+  .noti-sett {
     display: inline;
   }
-  .noti-text{
+
+  .noti-text {
     display: inline;
   }
-  .noti-form{
+
+  .noti-form {
     display: inline;
   }
 
@@ -241,9 +278,33 @@ mat-divider {
 // added to adjust responsiveness
 @media screen and (min-width:366px) and (max-width: 639px) {
 
-  .personal-form .col-6{
-    display: inline;
-    width: 100%;
+  .personal-form {
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+
+      .col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        width: 100%;
+        padding: 0;
+      }
+
+      .col-12 {
+        padding: 0;
+      }
+    }
+  }
+
+  mat-hint {
+    text-align: start;
   }
 
   .personal-info-div {
@@ -256,10 +317,6 @@ mat-divider {
     display: inline;
   }
 
-  .personal-form {
-    display: inline;
-  }
-
   .danger-zone-row {
     display: inline;
     justify-content: center;
@@ -267,19 +324,32 @@ mat-divider {
 
   .danger-text {
     display: inline;
+
+    h6.mat-h6 {
+      margin: 0;
+    }
+  }
+
+  .danger-text p.mat-body-medium {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    color: #4b5563 !important;
   }
 
   .workspace-card {
     display: inline;
   }
 
-  .noti-sett{
+  .noti-sett {
     display: inline;
   }
-  .noti-text{
+
+  .noti-text {
     display: inline;
   }
-  .noti-form{
+
+  .noti-form {
     display: inline;
   }
 
@@ -310,19 +380,35 @@ mat-divider {
 
   .danger-text {
     display: inline;
+
+    h6.mat-h6 {
+      margin: 0;
+    }
   }
+
+  .danger-text p.mat-body-medium {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    color: #4b5563 !important;
+    margin-right: 5px;
+  }
+
 
   .workspace-card {
     display: inline;
+    margin-top: 24px;
   }
 
-  .noti-sett{
+  .noti-sett {
     display: inline;
   }
-  .noti-text{
+
+  .noti-text {
     display: inline;
   }
-  .noti-form{
+
+  .noti-form {
     display: inline;
   }
 
@@ -367,7 +453,7 @@ mat-divider {
 }
 
 /* Large Tablets (1025px to 1280px) */
-@media screen and (min-width: 1025px){}
+@media screen and (min-width: 1025px) {}
 
 /* Small Laptops (11 to 13 inches) */
 @media screen and (min-width: 1281px) and (max-width: 1366px) {}

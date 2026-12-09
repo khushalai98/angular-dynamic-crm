@@ -5,22 +5,22 @@
         <mat-card appearance="outlined" class="compare-plan">
             <mat-card-header>
                 <mat-card-title>
-                    <h4 class="mb-1 fw-medium p-2">This workspace is currently on free plan</h4>
+                    <h4 class="text-sm font-semibold text-gray-900 dark:text-grey-90">This workspace is currently on free plan</h4>
                 </mat-card-title>
-                <mat-card-subtitle class="text-secondary p-2">Boost your analytics and unlock advanced
+                <p class="mt-1 max-w-2xl text-sm leading-6 text-gray-600 dark:text-gray-400">Boost your analytics and unlock advanced
                     features with our premium plans.
                     <a href="#"
-                        class="text-primary text-decoration-none fw-medium d-inline-flex align-items-center gap-1">
+                        class="fw-medium d-inline-flex align-items-center gap-0 text-primary ">
                         <span>Compare plans</span>
                         <mat-icon style="font-size: 16px; width: 16px; height: 16px;">north_east</mat-icon>
                     </a>
-                </mat-card-subtitle>
+                </p>
             </mat-card-header>
         </mat-card>
     </div>
     <br>
 
-    <div class="row billing-section-row g-4 mt-4">
+    <div class="row billing-section-row g-4">
         <div class="col-12 col-md-4 billing-text">
             <h6>Billing</h6>
             <p class="text-secondary">Overview of current billing cycle based on fixed and on-demand charges.</p>
@@ -32,10 +32,10 @@
 
                 <!-- Left Side: Title, Subtitle, or Progress Bar -->
                 <div class="billing-info" style="min-width: 0;">
-                    <div [ngClass]="item.isTotal ? 'total-label' : 'item-title'">{{ item.title }}</div>
+                    <div [ngClass]="item.isTotal ? 'total-label' : 'item-title'" class="font-medium text-grey-900 dark:text-grey-50">{{ item.title }}</div>
                     <div class="item-subtitle" *ngIf="item.subtitle">{{ item.subtitle }}</div>
 
-                    <div class="progress-container" *ngIf="item.progressValue !== undefined">
+                    <div class="progress-container w-full md:w-2/3" *ngIf="item.progressValue !== undefined">
                         <mat-progress-bar mode="determinate" [value]="item.progressValue"></mat-progress-bar>
                         <div class="progress-labels">
                             <span>{{ item.usedText }}</span>
@@ -73,7 +73,7 @@
                         <mat-spinner diameter="32" mode="determinate" [value]="62.2"
                             class="custom-spinner"></mat-spinner>
                         <div class="progress-text-group">
-                            <span class="main-stats">$280 / 350 (62.2%)</span>
+                            <span class="main-stats text-sm font-medium text-gray-900 dark:text-grey-50">$280 / 350 (62.2%)</span>
                             <span class="sub-stats d-block text-muted">Spend management enabled</span>
                         </div>
                     </div>

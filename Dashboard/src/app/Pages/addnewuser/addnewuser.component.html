@@ -4,9 +4,9 @@
 
 
     <!-- Section Header with "Add user" button -->
-    <div class="d-flex justify-content-between align-items-center mb-3 px-3">
+    <div class="user-header d-flex justify-content-between align-items-center mb-3 px-3">
         <div>
-            <h4 class="mat-h4 mb-0">Users</h4>
+            <h4 class="mat-h4 mb-0 fs-5 fw-medium">Users</h4>
             <p class="mat-body-medium text-secondary">Workspace administrators can add, manage, and remove users.</p>
         </div>
         <button mat-flat-button class="add-user-button d-flex align-items-center gap-1" (click)="openAddUserModal()">
@@ -28,8 +28,8 @@
                             {{ user.initials }}
                         </div>
                         <div class="user-text">
-                            <div class="fw-medium">{{ user.name }}</div>
-                            <div class="text-secondary text-sm">{{ user.email }}</div>
+                            <div class="user-name fw-medium">{{ user.name }}</div>
+                            <div class="user-email text-secondary text-sm">{{ user.email }}</div>
                         </div>
                     </div>
 
@@ -37,7 +37,7 @@
                     <div class="user-action">
 
                         <mat-form-field appearance="outline" class="role-select-field">
-                            <mat-select [(value)]="user.role">
+                            <mat-select [(value)]="user.role" [disabled]="user.isRoleDisabled">
                                 <mat-option value="Viewer">Viewer</mat-option>
                                 <mat-option value="Member">Member</mat-option>
                                 <mat-option value="Contributor">Contributor</mat-option>
@@ -76,15 +76,15 @@
     </mat-list>
 
     <!-- pending invitation -->
-    <div class="d-flex justify-content-between align-items-center mb-3 px-3">
+    <div class="pending-header d-flex justify-content-between align-items-center">
         <div>
-            <h4 class="mat-h4 mt-4">Pending invitations</h4>
+            <h4 class="mat-h4 mt-4 subtitle">Pending invitations</h4>
         </div>
     </div>
 
     <mat-list class="user-list">
-        <div *ngFor="let user of pendingUsers; let last = last">
-            <mat-list-item class="user-item">
+        <div *ngFor="let user of pendingUsers; let last = last" class="p-0">
+            <mat-list-item class="user-item p-0">
 
                 <div class="user-row-container">
                     <!-- Left Side: Dashed Avatar + Email & Expiration -->
@@ -93,8 +93,8 @@
                             {{ user.initials }}
                         </div>
                         <div class="user-text">
-                            <div class="fw-medium">{{ user.email }}</div>
-                            <div class="text-secondary text-sm">{{ user.expiration }}</div>
+                            <div class="user-email fw-medium">{{ user.email }}</div>
+                            <div class="user-name text-secondary text-sm">{{ user.expiration }}</div>
                         </div>
                     </div>
 

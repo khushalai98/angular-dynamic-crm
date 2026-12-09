@@ -1,24 +1,55 @@
- 
- .header-plan-card{
+// compare plan  
+
+.mat-mdc-card-header {
+  display: inline;
+
+  h4 {
+    font: 16px poppins, sans-serif, sans-serif !important;
+    margin: 0 0 4px;
+    color: oklch(21% .034 264.665);
+    font-size: large;
+    font-weight: 600 !important;
+  }
+
+  p {
+    color: oklch(44.6% .03 256.802);
+  }
+
+  a {
+    color: #005cbb;
+    font-size: 15px;
+  }
+}
+
+.compare-plan{
+    width: 100%;
+    background-color: white;
+}
+
+.header-plan-card {
+  display: flex;
   background-color: white !important;
   border-color: oklch(92.8% .006 264.531);
   border: none;
- }
- 
- .billing-section-row{
-    flex-wrap: wrap; 
-    min-width: 0;
-    justify-content: space-between;
-    align-items: flex-start;
-    // width: 100%; // provides full width to template
+}
 
- }
+.billing-section-row {
+  flex-wrap: wrap;
+  min-width: 0;
+  justify-content: space-between;
+  align-items: flex-start;
 
- .billing-row-content{
-    display: flex !important;
-    gap: 24px !important;
-    margin-right: 0 !important;
- }
+  .billing-text {
+
+    h6 {
+      font: 16px poppins, sans-serif, sans-serif !important;
+      margin: 0 0 4px;
+      color: oklch(21% .034 264.665);
+      font-size: large;
+      font-weight: 600 !important;
+    }
+  }
+}
 
 // Billing table 
 
@@ -33,12 +64,13 @@
   justify-content: space-between;
   align-items: flex-start;
   padding: 16px 0;
-  border-bottom: 1px solid #eef2f6; /* Divider after each entry */
+  border-bottom: 1px solid #eef2f6;
+  /* Divider after each entry */
 }
 
 /* Automatically removes divider from the final row */
 .billing-row:last-child {
-  
+
   align-items: center;
   padding-top: 20px;
 }
@@ -50,15 +82,22 @@
 }
 
 .item-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #0f172a;
+  // font-size: 14px;
+  // font-weight: 400;
+  color: oklch(21% .034 264.665);
   margin-bottom: 2px;
 }
 
 .item-subtitle {
   font-size: 12px;
-  color: #64748b;
+  color: oklch(44.6% .03 256.802);
+}
+
+// to adjust spacing between billing-row and usage
+@media (width >= 48rem) {
+    .md\:w-2\/3 {
+        width: calc(2 / 3 * 100%);
+    }
 }
 
 mat-progress-bar {
@@ -77,16 +116,11 @@ mat-progress-bar {
 .billing-price {
   display: flex;
   align-items: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: #0f172a;
+  // font-size: 14px;
+  // font-weight: 600;
+  color: oklch(21% .034 264.665);
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-.total-price {
-  font-size: 16px;
-  font-weight: 700;
 }
 
 .dollar-icon {
@@ -101,10 +135,9 @@ mat-progress-bar {
 }
 
 mat-divider {
-  border-top-color: #cbd5e1 !important; 
-  border-top-width: 1px !important;    
+  border-top-color: #cbd5e1 !important;
+  border-top-width: 1px !important;
   display: block;
-
 }
 
 // cost spend section css
@@ -123,8 +156,19 @@ mat-divider {
   }
 }
 
-
 // add-ones css
+
+.add-one-container{
+  h3{
+    font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #111827;
+  scroll-margin-top: 40px;
+  }
+}
+
 
 .addon-card {
   border: 1px solid #e2e8f0 !important;
@@ -226,3 +270,117 @@ mat-divider {
 // .col-md-4, .col-md-8, .mat-mdc-form-field{
 //   min-width: 0; max-width: 100%;
 // }
+
+
+/* Small Mobile Devices (up to 320px) */
+@media screen and (max-width: 320px) {
+  .container-fluid {
+    margin: 0;
+    padding: 0;
+  }
+
+  .add-one-container {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+    width: 100%;
+    margin-inline: 0 !important; // cancels Bootstrap .row negative horizontal margins if any
+
+    >div,
+    >[class*="col-"],
+    mat-card {
+      width: 100% !important;
+      max-width: 100% !important;
+      flex: none !important;
+    }
+  }
+
+}
+
+// /* Medium Mobile Devices (321px to 480px) */
+// @media screen and (min-width: 321px) and (max-width: 479px) {}
+
+// added to adjust scrollbar on bredcrump
+@media screen and (min-width: 321px) and (max-width: 365px) {
+
+  .container-fluid {
+    margin: 0;
+    padding: 0;
+  }
+
+  .add-one-container {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+    width: 100%;
+    margin-inline: 0 !important; // cancels Bootstrap .row negative horizontal margins if any
+
+    >div,
+    >[class*="col-"],
+    mat-card {
+      width: 100% !important;
+      max-width: 100% !important;
+      flex: none !important;
+    }
+  }
+
+  .mat-card-plan {
+
+    .mat-headline-large,
+    .mat-typography .mat-headline-large,
+    .mat-typography h4 {
+      font: 400 2rem / 2.5rem Roboto, sans-serif;
+      letter-spacing: 0;
+      margin: 0 0 .5em;
+    }
+  }
+}
+
+
+// added to adjust responsiveness
+@media screen and (min-width:366px) and (max-width: 639px) {
+    
+    .container-fluid{
+      margin: 0;
+      padding: 0;
+    }
+
+  .add-one-container {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+    width: 100%;
+    margin-inline: 0 !important; // cancels Bootstrap .row negative horizontal margins if any
+
+    >div,
+    >[class*="col-"],
+    mat-card {
+      width: 100% !important;
+      max-width: 100% !important;
+      flex: none !important;
+    }
+  }
+
+}
+
+
+/* Large Mobile Devices (481px to 767px) */
+@media screen and (min-width: 640px) and (max-width: 767px) {}
+
+/* Small Tablets (768px to 1024px) - Fixed from 765px to 768px */
+@media screen and (min-width: 768px) and (max-width: 1024px) {}
+
+/* Large Tablets (1025px to 1280px) */
+@media screen and (min-width: 1025px) {}
+
+/* Small Laptops (11 to 13 inches) */
+@media screen and (min-width: 1281px) and (max-width: 1366px) {}
+
+/* Medium Laptops (14 to 15 inches) */
+@media screen and (min-width: 1367px) and (max-width: 1600px) {}
+
+/* Large Laptops (16 to 17 inches) */
+@media screen and (min-width: 1601px) and (max-width: 1920px) {}
+
+/* Extra Large Screens (18 inches and above) */
+@media screen and (min-width: 1921px) {}

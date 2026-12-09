@@ -4,6 +4,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 24px;
+    width: 100%;
 }
 
 .add-user-button{
@@ -29,11 +31,10 @@
 
 /* Individual list item row */
 .user-item {
-  padding: 12px 0;
-  height: auto !important; /* Overrides default Material list height */
-  display: flex;
-  align-items: center;
-
+  min-height: 65px; // or adjust up/down (e.g., 56px, 65px, 72px)
+  height: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 /* Circular Avatar for Initials */
@@ -42,7 +43,7 @@
   height: 40px;
   border-radius: 50%;
   border: 1px solid #e2e8f0;
-  background-color: #f8fafc;
+  background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -75,6 +76,15 @@
   }
 }
 
+.subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #111827;
+  scroll-margin-top: 40px;
+}
+
 // /* Responsive adjustments for mobile screens (e.g. 320px) */
 // @media screen and (max-width: 480px) {
 //   .user-header {
@@ -89,25 +99,292 @@
 // }
 
 /* Small Mobile Devices (up to 320px) */
-@media screen and (max-width: 320px) {}
+@media screen and (max-width: 320px) {
+  .container-fluid{
+  margin:0;
+  padding: 0;
+}
 
-/* Medium Mobile Devices (321px to 480px) */
-@media screen and (min-width: 321px) and (max-width: 480px)  {}
+.add-user-button{
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+ .user-header{
+    padding-left: 0 !important;
+  padding-right: 0 !important;
+ }
+
+.user-item {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.avatar-circle {
+    display: none;
+  }
+
+  .user-row-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.user-info-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 0; // shrinks first as screen narrows
+  min-width: 0;
+  overflow: hidden;
+}
+
+.user-text {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+
+  .user-name,
+  .user-email {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; // "..." effect
+  }
+}
+
+// Keep dropdown + 3-dots menu untouched on the right
+.user-action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+}
+
+.role-select-field {
+  flex-shrink: 0;
+}
+
+.user-action button[mat-icon-button] {
+  flex-shrink: 0;
+}
+
+// Allow Angular Material's inner row wrapper to shrink so ellipsis works
+::ng-deep .user-item.mat-mdc-list-item {
+  .mdc-list-item__content,
+  .mat-mdc-list-item-unscoped-content {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+}
+}
+
+// /* Medium Mobile Devices (321px to 480px) */
+// @media screen and (min-width: 321px) and (max-width: 479px) {}
+
+// added to adjust scrollbar on bredcrump
+@media screen and (min-width: 321px) and (max-width: 365px) {
+ .container-fluid{
+  margin:0;
+  padding: 0;
+}
+
+.add-user-button{
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+ .user-header{
+    padding-left: 0 !important;
+  padding-right: 0 !important;
+ }
+
+.user-item {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.avatar-circle {
+    display: none;
+  }
+
+  .user-row-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.user-info-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 0; // shrinks first as screen narrows
+  min-width: 0;
+  overflow: hidden;
+}
+
+.user-text {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+
+  .user-name,
+  .user-email {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; // "..." effect
+  }
+}
+
+// Keep dropdown + 3-dots menu untouched on the right
+.user-action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+}
+
+.role-select-field {
+  flex-shrink: 0;
+}
+
+.user-action button[mat-icon-button] {
+  flex-shrink: 0;
+}
+
+// Allow Angular Material's inner row wrapper to shrink so ellipsis works
+::ng-deep .user-item.mat-mdc-list-item {
+  .mdc-list-item__content,
+  .mat-mdc-list-item-unscoped-content {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+}
+}
+
+// added to adjust responsiveness
+@media screen and (min-width:366px) and (max-width: 639px) {
+
+.container-fluid{
+  margin:0;
+  padding: 0;
+}
+
+.add-user-button{
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+ .user-header{
+    padding-left: 0 !important;
+  padding-right: 0 !important;
+ }
+
+.user-item {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.avatar-circle {
+    display: none;
+  }
+
+  .user-row-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.user-info-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 0; // shrinks first as screen narrows
+  min-width: 0;
+  overflow: hidden;
+}
+
+.user-text {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+
+  .user-name,
+  .user-email {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; // "..." effect
+  }
+}
+
+// Keep dropdown + 3-dots menu untouched on the right
+.user-action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+}
+
+.role-select-field {
+  flex-shrink: 0;
+}
+
+.user-action button[mat-icon-button] {
+  flex-shrink: 0;
+}
+
+// Allow Angular Material's inner row wrapper to shrink so ellipsis works
+::ng-deep .user-item.mat-mdc-list-item {
+  .mdc-list-item__content,
+  .mat-mdc-list-item-unscoped-content {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+}
+
+}
+
 
 /* Large Mobile Devices (481px to 767px) */
-@media screen and (min-width: 481px) and (max-width: 767px) {}
+@media screen and (min-width: 640px) and (max-width: 767px) {
 
-/* Small Tablets (768px to 1024px) */
-@media screen and (min-width: 765px) and (max-width: 1024px)  {}
+
+}
+
+/* Small Tablets (768px to 1024px) - Fixed from 765px to 768px */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+
+ 
+}
 
 /* Large Tablets (1025px to 1280px) */
-@media screen and (min-width: 1025px) and (max-width: 1280px) {}
+@media screen and (min-width: 1025px) {}
 
 /* Small Laptops (11 to 13 inches) */
 @media screen and (min-width: 1281px) and (max-width: 1366px) {}
 
 /* Medium Laptops (14 to 15 inches) */
-@media screen and (min-width: 1367px) and (max-width: 1600px)  {}
+@media screen and (min-width: 1367px) and (max-width: 1600px) {}
 
 /* Large Laptops (16 to 17 inches) */
 @media screen and (min-width: 1601px) and (max-width: 1920px) {}

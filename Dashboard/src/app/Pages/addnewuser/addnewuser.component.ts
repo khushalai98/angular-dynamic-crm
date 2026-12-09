@@ -18,6 +18,7 @@ interface User {
   email: string;
   initials: string;
   role: string;
+  isRoleDisabled?: boolean;
 }
 
 @Component({
@@ -48,7 +49,9 @@ export class AddnewuserComponent {
     { id: 2, name: 'Alissia McCalister', email: 'a.mccalister@company.com', initials: 'AM', role: 'Viewer' },
     { id: 3, name: 'Emily Luisa Bernacle', email: 'e.luis.bernacle@company.com', initials: 'EB', role: 'Member' },
     { id: 4, name: 'Aaron Wave', email: 'a.wave@company.com', initials: 'AW', role: 'Contributor' },
-    { id: 5, name: 'Thomas Palstein', email: 't.palstein@company.com', initials: 'TP', role: 'Viewer' }
+    { id: 5, name: 'Thomas Palstein', email: 't.palstein@company.com', initials: 'TP', role: 'Viewer' },
+    { id: 6, name: 'Sarah Johanson', email: 's.johnson@company.com', initials: 'SJ', role: 'Admin' , isRoleDisabled:true},
+    { id: 7, name: 'Megan Katherina Brown', email: 'm.brown@company.com', initials: 'MB', role: 'Contributor' }
   ];
 
   pendingUsers = [
