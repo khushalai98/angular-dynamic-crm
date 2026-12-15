@@ -68,6 +68,17 @@
         </a>}
     </mat-nav-list>
 
+    <h3 class="section-title">Acme</h3>
+    <mat-nav-list>
+        @for (item of Acme; track item.name) {
+        <a mat-list-item [routerLink]="item.path" routerLinkActive="active-menu"
+            [routerLinkActiveOptions]="{ exact: true }">
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.name }}</span>
+        </a>
+        }
+    </mat-nav-list>
+
     <div class="sidebar-spacer"></div>
     <!-- Desktop Profile -->
     <div class="profile">

@@ -1,0 +1,53 @@
+<div class="integrations-page">
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div class="search-box">
+      <mat-icon>search</mat-icon>
+      <input type="text" placeholder="Search anything..." [(ngModel)]="searchTerm">
+    </div>
+    <div class="header-actions">
+      <button mat-icon-button aria-label="Notifications">
+        <mat-icon>notifications_none</mat-icon>
+      </button>
+      <button mat-icon-button class="profile-avatar">
+        <span>A</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGE HEADING -->
+  <div class="page-heading">
+    <div>
+      <h4>Integrations</h4>
+      <p>Connect your favourite tools</p>
+    </div>
+    <span class="connected-count">
+      {{ connectedCount }} of {{ integrations.length }} connected
+    </span>
+  </div>
+
+  <!-- INTEGRATION CARDS -->
+  <div class="integration-grid">
+    @for (item of filteredIntegrations; track item.id) {
+    <mat-card class="integration-card">
+      <div class="integration-logo">
+        <img [src]="item.logo" [alt]="item.name + ' logo'">
+      </div>
+      <h3>{{ item.name }}</h3>
+      <span class="connection-status" [class.active]="item.connected">
+        <span class="status-dot"></span>
+        {{ item.connected ? 'Connected' : 'Not connected' }}
+      </span>
+      <button mat-stroked-button class="connect-button" [color]="item.connected ? 'warn' : 'primary'"
+        (click)="toggleConnection(item)">
+        {{ item.connected ? 'Disconnect' : 'Connect' }}
+      </button>
+    </mat-card> }
+    @if (filteredIntegrations.length === 0) {
+    <div class="empty-state">
+      <mat-icon>extension</mat-icon>
+      <h3>No integrations found</h3>
+      <p>Try searching for another integration.</p>
+    </div> }
+  </div>
+</div>

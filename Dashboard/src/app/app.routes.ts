@@ -4,6 +4,9 @@ import { AddnewuserComponent } from './Pages/addnewuser/addnewuser.component';
 import { OverviewComponent } from './overview/overview.component';
 import { DetailsComponent } from './details/details.component';
 import { LayoutComponent } from './layout/layout.component';
+import { IntegratComponent } from './integrat/integrat.component';
+import { NotificationComponent } from './notification/notification.component';
+import { AnalyticsComponent } from './analytics/analytics.component';
 export const routes: Routes = [
 
     {
@@ -27,7 +30,17 @@ export const routes: Routes = [
             },
             {
                 path: 'details', component: DetailsComponent
-            }
+            },
+            {
+                path: 'analytics', component: AnalyticsComponent
+            },
+            {
+                path: 'integrations', component: IntegratComponent
+            },
+            {
+                path: 'notification', component: NotificationComponent
+            },
+
 
         ]
     }

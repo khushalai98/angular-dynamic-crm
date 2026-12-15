@@ -1,0 +1,106 @@
+<div class="analytics-page">
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div class="search-box">
+      <mat-icon>search</mat-icon>
+      <input type="text" placeholder="Search anything..." [(ngModel)]="searchTerm">
+    </div>
+    <div class="header-actions">
+      <button mat-icon-button aria-label="Notifications">
+        <mat-icon>notifications_none</mat-icon>
+      </button>
+      <button mat-icon-button class="profile-avatar">
+        <span>A</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGE HEADING -->
+  <div class="page-heading">
+    <div>
+      <h4>Analytics Overview</h4>
+      <p>Track your performance and growth</p>
+    </div>
+
+    <mat-form-field appearance="outline" class="period-select">
+      <mat-select [(value)]="selectedPeriod" (selectionChange)="updatePeriod()">
+
+        @for (period of periods; track period.value) {
+        <mat-option [value]="period.value">
+          {{ period.label }}
+        </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="stats-grid">
+    @for (item of stats; track item.title) {
+    <mat-card class="stat-card">
+      <div class="stat-icon" [ngClass]="item.color">
+        <mat-icon>{{ item.icon }}</mat-icon>
+      </div>
+      <div class="stat-info">
+        <h2>{{ item.value }}</h2>
+        <p>{{ item.title }}</p>
+        <small>↑ {{ item.change }}</small>
+      </div>
+    </mat-card>}
+    @if (stats.length === 0) {
+    <p>No matching statistics found.</p> }
+  </div>
+
+  <!-- CHART SECTION -->
+  <div class="charts-grid">
+    <!-- USER GROWTH -->
+    <mat-card class="chart-card">
+      <div class="chart-heading">
+        <h6>User Growth</h6>
+      </div>
+      <div class="line-chart">
+        <svg viewBox="0 0 600 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="growthFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8065df" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#8065df" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="10" x2="600" y2="10" />
+          <line x1="0" y1="52" x2="600" y2="52" />
+          <line x1="0" y1="95" x2="600" y2="95" />
+          <line x1="0" y1="138" x2="600" y2="138" />
+          <line x1="0" y1="180" x2="600" y2="180" />
+          <polygon [attr.points]="chartAreaPoints" fill="url(#growthFill)" />
+          <polyline [attr.points]="chartPoints" fill="none" stroke="#8065df" stroke-width="4" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="chart-months">
+        @for (item of chartData; track item.month) {
+        <span>{{ item.month }}</span> }
+      </div>
+    </mat-card>
+
+    <!-- TRAFFIC SOURCES -->
+    <mat-card class="chart-card traffic-card">
+      <div class="chart-heading">
+        <div>
+          <h6>Traffic Sources</h6>
+        </div>
+      </div>
+      <div class="traffic-content">
+        <div class="donut-chart"></div>
+        <div class="traffic-legend">
+          @for (source of trafficSources; track source.name) {
+          <div class="legend-item">
+            <span class="legend-dot" [style.background]="source.color"></span>
+            <span>{{ source.name }}</span>
+            <strong>{{ source.value }}%</strong>
+          </div>
+          }
+        </div>
+      </div>
+    </mat-card>
+  </div>
+</div>

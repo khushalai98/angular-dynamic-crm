@@ -1,0 +1,55 @@
+<div class="notification-page">
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div class="search-box">
+      <mat-icon>search</mat-icon>
+      <input type="text" placeholder="Search anything..." [(ngModel)]="searchTerm">
+    </div>
+
+    <div class="header-actions">
+
+      <button mat-icon-button aria-label="Notifications">
+        <mat-icon>notifications_none</mat-icon>
+      </button>
+      <button mat-icon-button class="profile-avatar">
+        <span>A</span>
+      </button>
+    </div>
+  </div>
+  <!-- PAGE HEADING -->
+  <div class="page-heading">
+    <div>
+      <h4>Notifications</h4>
+      <p>Stay updated with the latest activities</p>
+    </div>
+    <button mat-flat-button color="primary" (click)="markAllAsRead()" [disabled]="unreadCount === 0">
+      <mat-icon>done_all</mat-icon>
+      Mark all as read
+    </button>
+  </div>
+  <!-- NOTIFICATION CARD -->
+  <mat-card class="notification-card">
+    @for (item of filteredNotifications; track item.id) {
+    <div class="notification-item" [class.read]="item.read" (click)="markAsRead(item)">
+      <div class="notification-icon" [ngClass]="item.type">
+        <mat-icon>{{ item.icon }}</mat-icon>
+      </div>
+      <div class="notification-details">
+        <h4>{{ item.title }}</h4>
+        <p>{{ item.message }}</p>
+      </div>
+      <div class="notification-time">
+        <span>{{ item.time }}</span>
+        @if (!item.read) {
+        <span class="unread-dot"></span> }
+      </div>
+    </div> }
+
+    @if (filteredNotifications.length === 0) {
+    <div class="empty-state">
+      <mat-icon>notifications_none</mat-icon>
+      <h3>No notifications found</h3>
+      <p>Try searching with another keyword.</p>
+    </div> }
+  </mat-card>
+</div>
