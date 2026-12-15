@@ -24,8 +24,8 @@ interface User {
 @Component({
   selector: 'app-addnewuser',
   standalone: true,
-  imports: 
-  [RouterLink,
+  imports: [
+    RouterLink,
     RouterLinkActive,
     RouterOutlet,
     NavsettingComponent,

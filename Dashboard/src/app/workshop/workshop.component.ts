@@ -43,6 +43,7 @@ export interface Workspace {
   styleUrl: './workshop.component.scss'
 })
 export class WorkshopComponent {
+
   starterKits = [
     { value: 'none', label: 'None - Empty workspace' },
     { value: 'angular', label: 'Angular' },
@@ -96,7 +97,7 @@ export class WorkshopComponent {
     private dialogRef: MatDialogRef<WorkshopComponent>,
     @Inject(MAT_DIALOG_DATA)
     public data: { workspaceCount: number }
-  ) { }
+  ) {}
 
   submit(): void {
     if (this.form.invalid || this.data.workspaceCount >= 10) {
@@ -114,8 +115,5 @@ export class WorkshopComponent {
 
   goBack(): void {
     this.dialogRef.close();
-  }  
+  }
 }
-
-
-

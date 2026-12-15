@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
 import { SettingsComponent } from './Pages/settings/settings.component';
-import { WorksspaceComponent } from './Pages/worksspace/worksspace.component';
 import { AddnewuserComponent } from './Pages/addnewuser/addnewuser.component';
 import { OverviewComponent } from './overview/overview.component';
 import { DetailsComponent } from './details/details.component';
-import { MembersComponent } from './Pages/members/members.component';
 import { LayoutComponent } from './Layout/layout.component';
+import { TeamComponent } from './Pages/team/team.component';
+import { WorksspaceComponent } from './Pages/worksspace/worksspace.component';
 export const routes: Routes = [
 
     {
@@ -36,7 +36,8 @@ export const routes: Routes = [
     },
 
             {
-                path: 'members', component: MembersComponent
+                path: 'team', component: TeamComponent
             },
+
 ];
 
