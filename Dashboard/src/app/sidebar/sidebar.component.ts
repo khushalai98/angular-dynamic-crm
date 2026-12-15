@@ -43,7 +43,7 @@ export class SidebarComponent implements OnInit {
   menuItems = [
     { name: 'Overview', icon: 'home', path: '/' },
     { name: 'Details', icon: 'list_alt', path: '/details' },
-    { name: 'Settings', icon: 'settings', path: '/settings' }
+    { name: 'Settings', icon: 'settings', path: '/settings' },
   ];
 
   shortcuts = [
@@ -51,6 +51,13 @@ export class SidebarComponent implements OnInit {
     { name: 'Workspace usage', icon: 'analytics', path: '/worksspace' },
     { name: 'Cost spend control', icon: 'account_balance', path: '/settings' }
   ];
+  Acme = [
+     { name: 'Analytics', icon: 'analytics', path: '/analytics' },
+    { name: 'Notification', icon: 'notifications', path: '/notification' },
+    { name: 'Integrations', icon: 'extension', path: '/integrations' },
+  ];
+   
+  
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
