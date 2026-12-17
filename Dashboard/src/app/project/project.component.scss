@@ -1,0 +1,131 @@
+/* Small Mobile Devices (up to 320px) */
+@media screen and (max-width: 320px) {
+    #h3{
+        margin-top: 40px;
+       font-family: sans-serif;
+       font-weight: 500;
+    }
+    .btn{
+        margin-top: 30px;
+       background-color: rgb(144, 60, 222);
+
+    }
+}
+
+/* Medium Mobile Devices (321px to 480px) */
+@media screen and (min-width: 321px) and (max-width: 480px)  {
+    #h3{
+        margin-top: 40px;
+       font-family: sans-serif;
+       font-weight: 500;
+    }
+    .btn{
+        margin-top: 30px;
+       background-color: rgb(144, 60, 222);
+
+    }
+}
+
+/* Large Mobile Devices (481px to 767px) */
+@media screen and (min-width: 481px) and (max-width: 767px) {
+    #h3{
+        margin-top: 40px;
+       font-family: sans-serif;
+       font-weight: 500;
+    }
+    .btn{
+        margin-top: 30px;
+       background-color: rgb(144, 60, 222);
+
+    }
+}
+
+/* Small Tablets (768px to 1024px) */
+@media screen and (min-width: 765px) and (max-width: 1024px)  {
+    #h3{
+        margin-top: 40px;
+       font-family: sans-serif;
+       font-weight: 500;
+    }
+    .btn{
+        margin-top: 50px;
+        margin-left: 10px;
+       background-color: rgb(144, 60, 222);
+
+    }
+}
+
+/* Large Tablets (1025px to 1280px) */
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+    #h3{
+        margin-top: 40px;
+       font-family: sans-serif;
+       font-weight: 500;
+    }
+    .btn{
+        margin-top: 50px;
+        margin-left: 120px;
+       background-color: rgb(144, 60, 222);
+
+    }
+}
+
+/* Small Laptops (11 to 13 inches) */
+@media screen and (min-width: 1281px) and (max-width: 1366px) {
+    #h3{
+        margin-top: 40px;
+       font-family: sans-serif;
+       font-weight: 500;
+    }
+    .btn{
+        margin-top: 50px;
+        margin-left: 20px;
+       background-color: rgb(144, 60, 222);
+
+    }
+}
+
+/* Medium Laptops (14 to 15 inches) */
+@media screen and (min-width: 1367px) and (max-width: 1600px)  {
+    #h3{
+        margin-top: 40px;
+       font-family: sans-serif;
+       font-weight: 500;
+    }
+    .btn{
+        margin-top: 50px;
+        margin-left: 180px;
+       background-color: rgb(144, 60, 222);
+
+    }
+}
+
+/* Large Laptops (16 to 17 inches) */
+@media screen and (min-width: 1601px) and (max-width: 1920px) {
+    #h3{
+        margin-top: 40px;
+       font-family: sans-serif;
+       font-weight: 500;
+    }
+    .btn{
+        margin-top: 50px;
+        margin-left: 180px;
+       background-color: rgb(144, 60, 222);
+
+    }
+}
+
+/* Extra Large Screens (18 inches and above) */
+@media screen and (min-width: 1921px) {
+    #h3{
+        margin-top: 40px;
+       font-family: sans-serif;
+       font-weight: 500;
+    }
+    .btn{
+        margin-top: 50px;
+        margin-left: 180px;
+       background-color: rgb(144, 60, 222);
+
+    }
+}
