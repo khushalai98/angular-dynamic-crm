@@ -10,10 +10,9 @@ import { ReportComponent } from './Pages/report/report.component';
 import { FinancialComponent } from './Pages/financial/financial.component';
 import { PerformanceComponent } from './Pages/performance/performance.component';
 import { UsageComponent } from './Pages/usage/usage.component';
-import { ActivitylogComponent } from './activitylog/activitylog.component';
+import { ActivitylogComponent } from './Pages/activitylog/activitylog.component';
 import { MembersComponent } from './Pages/members/members.component';
 import { IntegrationComponent } from './Pages/integration/integration.component';
-import { NotificationComponent } from './notification/notification.component';
 
 import { AnalyticalComponent } from './Pages/analytical/analytical.component';
 export const routes: Routes = [
@@ -61,13 +60,15 @@ export const routes: Routes = [
             {
                 path: 'activitylog', component: ActivitylogComponent
             },
-            
+
             {
                 path: 'members', component: MembersComponent
             },
+
             {
                 path: 'integration', component: IntegrationComponent
             },
+
             {
                 path: 'analytical', component: AnalyticalComponent
             },
