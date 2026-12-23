@@ -13,8 +13,8 @@ import { UsageComponent } from './Pages/usage/usage.component';
 import { ActivitylogComponent } from './activitylog/activitylog.component';
 import { MembersComponent } from './Pages/members/members.component';
 import { IntegrationComponent } from './Pages/integration/integration.component';
-import { AnalyticalComponent } from './Pages/analytical/analytical.component';
-
+import { NotificationComponent } from './notification/notification.component';
+import { AnalyticsComponent } from './analytics/analytics.component';
 export const routes: Routes = [
 
     {

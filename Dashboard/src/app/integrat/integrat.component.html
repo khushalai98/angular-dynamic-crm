@@ -1,0 +1,216 @@
+
+<div class="integrations-page">
+
+  <div class="top-header">
+    <div class="search-box">
+      <mat-icon>search</mat-icon>
+      <input type="text" placeholder="Search integrations..." [(ngModel)]="searchText">
+    </div>
+
+    <div class="header-actions">
+      <button mat-icon-button>
+        <mat-icon>notifications_none</mat-icon>
+      </button>
+
+      <button mat-icon-button class="profile-avatar" [matMenuTriggerFor]="profileMenu">A</button>
+
+      <mat-menu #profileMenu="matMenu">
+        <button mat-menu-item (click)="openProfile('profile')">
+          <mat-icon>person</mat-icon>
+          <span>Edit Profile</span>
+        </button>
+        <button mat-menu-item (click)="openProfile('password')">
+          <mat-icon>lock</mat-icon>
+          <span>Change Password</span>
+        </button>
+        <button mat-menu-item (click)="openProfile('preferences')">
+          <mat-icon>settings</mat-icon>
+          <span>Preferences</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+
+  <div class="page-heading">
+    <div>
+      <h2>Integrations</h2>
+      <p>Connect and manage your favorite tools in one place.</p>
+    </div>
+
+    <div class="heading-actions">
+      <span class="connected-count">{{ connectedCount }} Connected</span>
+
+      <button mat-stroked-button color="warn" class="reset-btn"
+              (click)="resetIntegrations()">
+        <mat-icon>restart_alt</mat-icon>
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <button mat-button [class.active-filter]="filter === 'all'"
+            (click)="setFilter('all')">All</button>
+
+    <button mat-button [class.active-filter]="filter === 'connected'"
+            (click)="setFilter('connected')">Connected</button>
+
+    <button mat-button [class.active-filter]="filter === 'disconnected'"
+            (click)="setFilter('disconnected')">Not Connected</button>
+  </div>
+
+  <div class="integrations-grid">
+    <mat-card class="integration-card" *ngFor="let item of filteredIntegrations">
+
+      <div class="card-top">
+        <div class="integration-logo">
+          <img [src]="item.logo" [alt]="item.name">
+        </div>
+
+        <span class="status" [class.connected]="item.connected">
+          <span class="status-dot"></span>
+          {{ item.connected ? 'Connected' : 'Not connected' }}
+        </span>
+      </div>
+
+      <h3>{{ item.name }}</h3>
+      <p class="card-description">{{ item.description }}</p>
+
+      <div class="sync-info">
+        <span>Sync status</span>
+        <strong>{{ item.syncStatus }}</strong>
+      </div>
+
+      <div class="last-sync">Last sync: {{ item.lastSync }}</div>
+
+      <div class="card-actions">
+        <button mat-flat-button color="primary" (click)="toggleConnection(item)">
+          {{ item.connected ? 'Disconnect' : 'Connect' }}
+        </button>
+
+        <button mat-icon-button matTooltip="Sync"
+                [disabled]="!item.connected" (click)="syncIntegration(item)">
+          <mat-icon>sync</mat-icon>
+        </button>
+
+        <button mat-icon-button matTooltip="Permissions"
+                [disabled]="!item.connected" (click)="openPermissions(item)">
+          <mat-icon>admin_panel_settings</mat-icon>
+        </button>
+      </div>
+    </mat-card>
+
+    <div class="empty-state" *ngIf="filteredIntegrations.length === 0">
+      <mat-icon>search_off</mat-icon>
+      <p>No integrations found.</p>
+    </div>
+  </div>
+
+  <!-- PERMISSIONS -->
+  <div class="modal-overlay" *ngIf="showPermissions" (click)="closePermissions()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <h3>Permissions</h3>
+          <p>{{ selectedIntegration?.name }}</p>
+        </div>
+        <button mat-icon-button (click)="closePermissions()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="permission-row">
+        <div><strong>Read access</strong><p>Allow reading integration data.</p></div>
+        <mat-slide-toggle [(ngModel)]="permissionForm.read"></mat-slide-toggle>
+      </div>
+
+      <div class="permission-row">
+        <div><strong>Write access</strong><p>Allow creating and editing data.</p></div>
+        <mat-slide-toggle [(ngModel)]="permissionForm.write"></mat-slide-toggle>
+      </div>
+
+      <div class="permission-row">
+        <div><strong>Manage access</strong><p>Allow managing integration settings.</p></div>
+        <mat-slide-toggle [(ngModel)]="permissionForm.manage"></mat-slide-toggle>
+      </div>
+
+      <div class="modal-actions">
+        <button mat-button (click)="closePermissions()">Cancel</button>
+        <button mat-flat-button color="primary" (click)="savePermissions()">Save Permissions</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="modal-overlay" *ngIf="showProfile" (click)="closeProfile()">
+    <div class="modal-box profile-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div><h3>Account Settings</h3><p>Manage your account details.</p></div>
+        <button mat-icon-button (click)="closeProfile()"><mat-icon>close</mat-icon></button>
+      </div>
+
+      <div class="profile-tabs">
+        <button mat-button [class.active-tab]="profileTab === 'profile'"
+                (click)="profileTab = 'profile'">Profile</button>
+        <button mat-button [class.active-tab]="profileTab === 'password'"
+                (click)="profileTab = 'password'">Password</button>
+        <button mat-button [class.active-tab]="profileTab === 'preferences'"
+                (click)="profileTab = 'preferences'">Preferences</button>
+      </div>
+
+      <div *ngIf="profileTab === 'profile'">
+        <label>Full Name</label>
+        <input class="form-input" [(ngModel)]="profile.name" placeholder="Enter your name">
+
+        <label>Email Address</label>
+        <input class="form-input" type="email" [(ngModel)]="profile.email" placeholder="Enter email">
+
+        <div class="modal-actions">
+          <button mat-flat-button color="primary" (click)="saveProfile()">Save Profile</button>
+        </div>
+      </div>
+
+      <div *ngIf="profileTab === 'password'">
+        <label>Current Password</label>
+        <input class="form-input" type="password" [(ngModel)]="passwordForm.current">
+
+        <label>New Password</label>
+        <input class="form-input" type="password" [(ngModel)]="passwordForm.newPassword">
+
+        <label>Confirm Password</label>
+        <input class="form-input" type="password" [(ngModel)]="passwordForm.confirm">
+
+        <p class="error-message" *ngIf="passwordError">{{ passwordError }}</p>
+
+        <div class="modal-actions">
+          <button mat-flat-button color="primary" (click)="changePassword()">Update Password</button>
+        </div>
+      </div>
+
+      <div *ngIf="profileTab === 'preferences'">
+        <div class="permission-row">
+          <div><strong>Email Notifications</strong><p>Receive email notifications.</p></div>
+          <mat-slide-toggle [(ngModel)]="preferences.emailNotifications"></mat-slide-toggle>
+        </div>
+
+        <div class="permission-row">
+          <div><strong>Push Notifications</strong><p>Receive push notifications.</p></div>
+          <mat-slide-toggle [(ngModel)]="preferences.pushNotifications"></mat-slide-toggle>
+        </div>
+
+        <div class="permission-row">
+          <div><strong>Weekly Reports</strong><p>Receive weekly activity reports.</p></div>
+          <mat-slide-toggle [(ngModel)]="preferences.weeklyReports"></mat-slide-toggle>
+        </div>
+
+        <div class="modal-actions">
+          <button mat-flat-button color="primary" (click)="savePreferences()">Save Preferences</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
