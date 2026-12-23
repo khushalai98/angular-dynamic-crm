@@ -1,55 +1,370 @@
+
 <div class="notification-page">
+
   <!-- TOP HEADER -->
   <div class="top-header">
     <div class="search-box">
       <mat-icon>search</mat-icon>
-      <input type="text" placeholder="Search anything..." [(ngModel)]="searchTerm">
+      <input type="text"
+             placeholder="Search anything..."
+             [(ngModel)]="searchTerm">
     </div>
 
     <div class="header-actions">
 
-      <button mat-icon-button aria-label="Notifications">
-        <mat-icon>notifications_none</mat-icon>
+      <!-- NOTIFICATION BELL -->
+      <button mat-icon-button class="header-icon"
+              [matMenuTriggerFor]="notificationMenu">
+        <mat-icon [matBadge]="unreadCount"
+                  [matBadgeHidden]="unreadCount === 0"
+                  matBadgeColor="warn"
+                  matBadgeSize="small">
+          notifications_none
+        </mat-icon>
       </button>
-      <button mat-icon-button class="profile-avatar">
+
+      <mat-menu #notificationMenu="matMenu">
+        <div class="menu-heading" (click)="$event.stopPropagation()">
+          <strong>Notifications</strong>
+          <span>{{ unreadCount }} unread</span>
+        </div>
+
+        @for (item of notifications; track item.id) {
+          <button mat-menu-item (click)="markAsRead(item)">
+            <mat-icon>{{ item.icon }}</mat-icon>
+            <span>{{ item.title }}</span>
+            @if (!item.read) {
+              <span class="menu-dot"></span>
+            }
+          </button>
+        }
+
+        @if (notifications.length === 0) {
+          <button mat-menu-item disabled>No notifications</button>
+        }
+      </mat-menu>
+
+      <!-- PROFILE A -->
+      <button mat-icon-button class="profile-avatar"
+              [matMenuTriggerFor]="profileMenu">
         <span>A</span>
       </button>
+
+      <mat-menu #profileMenu="matMenu">
+        <div class="profile-menu-heading"
+             (click)="$event.stopPropagation()">
+          <strong>{{ profile.name }}</strong>
+          <small>{{ profile.email }}</small>
+        </div>
+
+        <button mat-menu-item (click)="openProfile('profile')">
+          <mat-icon>person</mat-icon>
+          My Profile
+        </button>
+
+        <button mat-menu-item (click)="openProfile('profile')">
+          <mat-icon>edit</mat-icon>
+          Edit Profile
+        </button>
+
+        <button mat-menu-item (click)="openProfile('password')">
+          <mat-icon>lock</mat-icon>
+          Change Password
+        </button>
+
+        <button mat-menu-item (click)="openProfile('preferences')">
+          <mat-icon>settings</mat-icon>
+          Preferences
+        </button>
+      </mat-menu>
+
     </div>
   </div>
+
   <!-- PAGE HEADING -->
   <div class="page-heading">
     <div>
       <h4>Notifications</h4>
       <p>Stay updated with the latest activities</p>
     </div>
-    <button mat-flat-button color="primary" (click)="markAllAsRead()" [disabled]="unreadCount === 0">
-      <mat-icon>done_all</mat-icon>
-      Mark all as read
+
+    <div class="heading-actions">
+      <button mat-stroked-button
+              class="reset-btn"
+              (click)="resetNotifications()">
+        <mat-icon>restart_alt</mat-icon>
+        Reset
+      </button>
+
+      <button mat-flat-button
+              color="primary"
+              (click)="markAllAsRead()"
+              [disabled]="unreadCount === 0">
+        <mat-icon>done_all</mat-icon>
+        Mark all as read
+      </button>
+    </div>
+  </div>
+
+  <!-- COUNTS -->
+  <div class="notification-stats">
+    <div class="stat-item">
+      <span>Total</span>
+      <strong>{{ notifications.length }}</strong>
+    </div>
+    <div class="stat-item">
+      <span>Unread</span>
+      <strong>{{ unreadCount }}</strong>
+    </div>
+    <div class="stat-item">
+      <span>Read</span>
+      <strong>{{ readCount }}</strong>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filter-bar">
+    <button mat-button
+            [class.active-filter]="activeFilter === 'all'"
+            (click)="setFilter('all')">
+      All
+    </button>
+
+    <button mat-button
+            [class.active-filter]="activeFilter === 'unread'"
+            (click)="setFilter('unread')">
+      Unread
+    </button>
+
+    <button mat-button
+            [class.active-filter]="activeFilter === 'read'"
+            (click)="setFilter('read')">
+      Read
     </button>
   </div>
-  <!-- NOTIFICATION CARD -->
+
+  <!-- NOTIFICATION LIST -->
   <mat-card class="notification-card">
+
     @for (item of filteredNotifications; track item.id) {
-    <div class="notification-item" [class.read]="item.read" (click)="markAsRead(item)">
-      <div class="notification-icon" [ngClass]="item.type">
-        <mat-icon>{{ item.icon }}</mat-icon>
+
+      <div class="notification-item"
+           [class.read]="item.read">
+
+        <div class="notification-icon" [ngClass]="item.type">
+          <mat-icon>{{ item.icon }}</mat-icon>
+        </div>
+
+        <div class="notification-details">
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.message }}</p>
+        </div>
+
+        <div class="notification-time">
+          <span>{{ item.time }}</span>
+
+          @if (!item.read) {
+            <span class="unread-dot"></span>
+          }
+        </div>
+
+        <div class="item-actions">
+          @if (!item.read) {
+            <button mat-icon-button
+                    matTooltip="Mark as read"
+                    (click)="markAsRead(item)">
+              <mat-icon>done</mat-icon>
+            </button>
+          } @else {
+            <button mat-icon-button
+                    matTooltip="Mark as unread"
+                    (click)="markAsUnread(item)">
+              <mat-icon>mark_email_unread</mat-icon>
+            </button>
+          }
+
+          <button mat-icon-button
+                  matTooltip="Dismiss"
+                  (click)="dismissNotification(item.id)">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
       </div>
-      <div class="notification-details">
-        <h4>{{ item.title }}</h4>
-        <p>{{ item.message }}</p>
-      </div>
-      <div class="notification-time">
-        <span>{{ item.time }}</span>
-        @if (!item.read) {
-        <span class="unread-dot"></span> }
-      </div>
-    </div> }
+    }
 
     @if (filteredNotifications.length === 0) {
-    <div class="empty-state">
-      <mat-icon>notifications_none</mat-icon>
-      <h3>No notifications found</h3>
-      <p>Try searching with another keyword.</p>
-    </div> }
+      <div class="empty-state">
+        <mat-icon>notifications_none</mat-icon>
+        <h3>No notifications found</h3>
+        <p>Try another search or filter.</p>
+      </div>
+    }
+
   </mat-card>
+
+  <!-- PROFILE MODAL -->
+  @if (showProfile) {
+    <div class="profile-overlay" (click)="closeProfile()">
+
+      <div class="profile-dialog"
+           (click)="$event.stopPropagation()">
+
+        <div class="dialog-heading">
+          <div>
+            <h3>Account Settings</h3>
+            <p>Manage your account information</p>
+          </div>
+
+          <button mat-icon-button (click)="closeProfile()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <!-- PROFILE TABS -->
+        <div class="profile-tabs">
+          <button mat-button
+                  [class.selected-tab]="activeProfileSection === 'profile'"
+                  (click)="activeProfileSection = 'profile'">
+            Profile
+          </button>
+
+          <button mat-button
+                  [class.selected-tab]="activeProfileSection === 'password'"
+                  (click)="activeProfileSection = 'password'">
+            Password
+          </button>
+
+          <button mat-button
+                  [class.selected-tab]="activeProfileSection === 'preferences'"
+                  (click)="activeProfileSection = 'preferences'">
+            Preferences
+          </button>
+        </div>
+
+        <!-- EDIT PROFILE -->
+        @if (activeProfileSection === 'profile') {
+          <div class="profile-form">
+
+            <div class="profile-circle">A</div>
+
+            <label>Full Name</label>
+            <input type="text"
+                   [(ngModel)]="profile.name"
+                   placeholder="Enter your name"
+                   maxlength="50">
+
+            @if (profileError && !profile.name.trim()) {
+              <small class="error">Name is required.</small>
+            }
+
+            <label>Email Address</label>
+            <input type="email"
+                   [(ngModel)]="profile.email"
+                   placeholder="Enter your email">
+
+            @if (profileError && !isValidEmail(profile.email)) {
+              <small class="error">Enter a valid email address.</small>
+            }
+
+            <div class="dialog-actions">
+              <button mat-button (click)="closeProfile()">Cancel</button>
+              <button mat-flat-button color="primary"
+                      (click)="saveProfile()">
+                Save Changes
+              </button>
+            </div>
+          </div>
+        }
+
+        <!-- CHANGE PASSWORD -->
+        @if (activeProfileSection === 'password') {
+          <div class="profile-form">
+
+            <label>Current Password</label>
+            <input type="password"
+                   [(ngModel)]="passwordForm.current"
+                   placeholder="Enter current password">
+
+            <label>New Password</label>
+            <input type="password"
+                   [(ngModel)]="passwordForm.newPassword"
+                   placeholder="Minimum 8 characters">
+
+            <label>Confirm Password</label>
+            <input type="password"
+                   [(ngModel)]="passwordForm.confirm"
+                   placeholder="Confirm new password">
+
+            @if (passwordError) {
+              <small class="error">{{ passwordError }}</small>
+            }
+
+            @if (passwordSuccess) {
+              <small class="success">{{ passwordSuccess }}</small>
+            }
+
+            <div class="dialog-actions">
+              <button mat-button (click)="clearPasswordForm()">Clear</button>
+              <button mat-flat-button color="primary"
+                      (click)="changePassword()">
+                Update Password
+              </button>
+            </div>
+          </div>
+        }
+
+        <!-- PREFERENCES -->
+        @if (activeProfileSection === 'preferences') {
+          <div class="profile-form">
+
+            <h4>Notification Preferences</h4>
+
+            <div class="preference-row">
+              <div>
+                <strong>Email Notifications</strong>
+                <p>Receive updates through email.</p>
+              </div>
+              <mat-slide-toggle
+                [(ngModel)]="preferences.emailNotifications"
+                (change)="savePreferences()">
+              </mat-slide-toggle>
+            </div>
+
+            <div class="preference-row">
+              <div>
+                <strong>Push Notifications</strong>
+                <p>Receive browser notifications.</p>
+              </div>
+              <mat-slide-toggle
+                [(ngModel)]="preferences.pushNotifications"
+                (change)="savePreferences()">
+              </mat-slide-toggle>
+            </div>
+
+            <div class="preference-row">
+              <div>
+                <strong>Product Updates</strong>
+                <p>Receive new feature announcements.</p>
+              </div>
+              <mat-slide-toggle
+                [(ngModel)]="preferences.productUpdates"
+                (change)="savePreferences()">
+              </mat-slide-toggle>
+            </div>
+
+            <div class="dialog-actions">
+              <button mat-flat-button color="primary"
+                      (click)="savePreferences()">
+                Save Preferences
+              </button>
+            </div>
+
+          </div>
+        }
+
+      </div>
+    </div>
+  }
+
 </div>

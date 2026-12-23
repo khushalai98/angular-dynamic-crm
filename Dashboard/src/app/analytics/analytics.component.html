@@ -14,49 +14,103 @@
       </button>
     </div>
   </div>
-
   <!-- PAGE HEADING -->
   <div class="page-heading">
     <div>
       <h4>Analytics Overview</h4>
       <p>Track your performance and growth</p>
     </div>
-
-    <mat-form-field appearance="outline" class="period-select">
-      <mat-select [(value)]="selectedPeriod" (selectionChange)="updatePeriod()">
-
-        @for (period of periods; track period.value) {
-        <mat-option [value]="period.value">
-          {{ period.label }}
-        </mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
+    <div class="heading-actions">
+      <mat-form-field appearance="outline" class="period-select">
+        <mat-select [(value)]="selectedPeriod" (selectionChange)="updatePeriod()">
+          @for (period of periods; track period.value) {
+          <mat-option [value]="period.value">
+            {{ period.label }}
+          </mat-option> }
+        </mat-select>
+      </mat-form-field>
+      <button mat-stroked-button class="reset-button" (click)="resetAnalytics()">
+        <mat-icon>refresh</mat-icon>
+        Reset
+      </button>
+    </div>
   </div>
-
   <!-- KPI CARDS -->
   <div class="stats-grid">
-    @for (item of stats; track item.title) {
+    @for (item of filteredStats; track item.title) {
     <mat-card class="stat-card">
       <div class="stat-icon" [ngClass]="item.color">
         <mat-icon>{{ item.icon }}</mat-icon>
       </div>
       <div class="stat-info">
-        <h2>{{ item.value }}</h2>
+        <h2>{{ formatStatValue(item) }}{{ item.unit }}</h2>
         <p>{{ item.title }}</p>
-        <small>↑ {{ item.change }}</small>
+        <small [class.negative-growth]="item.change < 0">
+          {{ item.change >= 0 ? '↑' : '↓' }}
+          {{ formatChange(item.change) }}%
+        </small>
       </div>
-    </mat-card>}
-    @if (stats.length === 0) {
-    <p>No matching statistics found.</p> }
+      <button mat-icon-button class="stat-edit-button" aria-label="Edit statistic" (click)="openStatEditor(item)">
+        <mat-icon>edit</mat-icon>
+      </button>
+    </mat-card> }
+    @if (filteredStats.length === 0) {
+    <p class="empty-message">No matching statistics found.</p> }
   </div>
+  <!-- KPI EDIT FORM -->
+  @if (editingStat) {
+  <mat-card class="editor-card">
+    <div class="editor-heading">
+      <h5>Edit {{ editingStat.title }}</h5>
+      <button mat-icon-button (click)="cancelStatEdit()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Value</label>
+        <input type="number" [(ngModel)]="statDraftValue" min="0"
+          [max]="editingStat.title === 'System Uptime' ? 100 : null" placeholder="Enter value">
+      </div>
+      <div class="form-field">
+        <label>Growth Percentage (%)</label>
+        <input type="number" [(ngModel)]="statDraftChange" min="-100" max="100" step="0.1"
+          placeholder="Enter growth percentage">
+      </div>
+    </div>
+    @if (statError) {
+    <p class="validation-error">{{ statError }}</p> }
+    <div class="form-actions">
+      <button mat-button (click)="cancelStatEdit()">Cancel</button>
+      <button mat-raised-button color="primary" (click)="saveStatChanges()">
+        Save Changes
+      </button>
+    </div>
+  </mat-card> }
 
-  <!-- CHART SECTION -->
+  <!-- CHARTS -->
   <div class="charts-grid">
     <!-- USER GROWTH -->
     <mat-card class="chart-card">
       <div class="chart-heading">
-        <h6>User Growth</h6>
+        <h6>Growth Analytics</h6>
+        <mat-form-field appearance="outline" class="growth-select">
+          <mat-select [(value)]="selectedMetric" (selectionChange)="updatePeriod()">
+            <mat-option value="Total Users">Total Users</mat-option>
+            <mat-option value="Total Projects">Total Projects</mat-option>
+            <mat-option value="System Uptime">System Uptime</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="growth-summary">
+        <div>
+          <strong>{{ selectedMetricValue }}{{ selectedMetricUnit }}</strong>
+          <span>{{ selectedMetric }}</span>
+        </div>
+        <small [class.negative-growth]="selectedMetricChange < 0">
+          {{ selectedMetricChange >= 0 ? '↑' : '↓' }}
+          {{ formatChange(selectedMetricChange) }}%
+        </small>
       </div>
       <div class="line-chart">
         <svg viewBox="0 0 600 200" preserveAspectRatio="none">
@@ -81,25 +135,80 @@
         <span>{{ item.month }}</span> }
       </div>
     </mat-card>
-
     <!-- TRAFFIC SOURCES -->
     <mat-card class="chart-card traffic-card">
       <div class="chart-heading">
-        <div>
-          <h6>Traffic Sources</h6>
+        <h6>Traffic Sources</h6>
+        <button mat-icon-button class="traffic-add-button" aria-label="Add traffic source"
+          (click)="openAddTrafficForm()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+      <!-- TRAFFIC FORM -->
+      @if (showTrafficForm) {
+      <div class="traffic-form">
+        <h6>
+          {{ editingTrafficId !== null ? 'Edit Source' : 'Add Source' }}
+        </h6>
+        <div class="form-field">
+          <label>Source Name</label>
+          <input type="text" [(ngModel)]="trafficForm.name" maxlength="30" placeholder="e.g. Direct">
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Percentage</label>
+            <input type="number" [(ngModel)]="trafficForm.value" min="0.1" max="100" step="0.1"
+              placeholder="Percentage">
+          </div>
+          <div class="form-field">
+            <label>Color</label>
+            <input type="color" [(ngModel)]="trafficForm.color">
+          </div>
+        </div>
+        @if (trafficError) {
+        <p class="validation-error">{{ trafficError }}</p> }
+        <div class="form-actions">
+          <button mat-button (click)="cancelTrafficForm()">Cancel</button>
+          <button mat-raised-button color="primary" (click)="saveTrafficSource()">
+            Save
+          </button>
+        </div>
+      </div> }
+      <div class="traffic-content">
+        <div class="donut-wrapper">
+          <div class="donut-chart" [style.background]="trafficGradient">
+            <div class="donut-center">
+              <strong>{{ trafficTotal }}%</strong>
+              <span>Total Traffic</span>
+            </div>
+          </div>
+        </div>
+        <div class="traffic-legend">
+          @for (source of filteredTrafficSources; track source.id) {
+          <div class="legend-item">
+            <div class="legend-source">
+              <span class="legend-dot" [style.background]="source.color">
+              </span>
+              <span class="source-name">{{ source.name }}</span>
+            </div>
+            <div class="legend-actions">
+              <strong>{{ source.value }}%</strong>
+              <button mat-icon-button class="small-action" aria-label="Edit source" (click)="editTrafficSource(source)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button class="small-action delete-action" aria-label="Delete source"
+                (click)="deleteTrafficSource(source.id)">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </div>
+          </div> }
+          @if (filteredTrafficSources.length === 0) {
+          <p class="empty-message">No traffic sources found.</p> }
         </div>
       </div>
-      <div class="traffic-content">
-        <div class="donut-chart"></div>
-        <div class="traffic-legend">
-          @for (source of trafficSources; track source.name) {
-          <div class="legend-item">
-            <span class="legend-dot" [style.background]="source.color"></span>
-            <span>{{ source.name }}</span>
-            <strong>{{ source.value }}%</strong>
-          </div>
-          }
-        </div>
+      <div class="remaining-info">
+        <span>Remaining: {{ remainingTraffic }}%</span>
+        <span>Allocated: {{ trafficTotal }}%</span>
       </div>
     </mat-card>
   </div>
