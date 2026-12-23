@@ -14,7 +14,8 @@ import { ActivitylogComponent } from './activitylog/activitylog.component';
 import { MembersComponent } from './Pages/members/members.component';
 import { IntegrationComponent } from './Pages/integration/integration.component';
 import { NotificationComponent } from './notification/notification.component';
-import { AnalyticsComponent } from './analytics/analytics.component';
+
+import { AnalyticalComponent } from './Pages/analytical/analytical.component';
 export const routes: Routes = [
 
     {
