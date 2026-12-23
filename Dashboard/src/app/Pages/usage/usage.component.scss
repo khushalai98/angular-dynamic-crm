@@ -1,0 +1,85 @@
+.chart-container {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.chart-container h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.chart-box {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+/* Top Projects Card */
+
+.top-projects {
+    background: #ffffff;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.top-projects h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.project-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.project-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.project-number {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #64748b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+}
+
+.project-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.project-percentage {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.report-filter {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.report-filter select {
+    padding: 10px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+}

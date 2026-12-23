@@ -32,6 +32,7 @@
             </div>
         </div>
 
+        <!--Serch Bar + All Roles Section -->
         <div class="member-toolbar">
 
             <div class="search-box">
@@ -39,17 +40,46 @@
                 <input type="text" placeholder="Search team members..." />
             </div>
 
-            <div class="select-container">
-                <mat-form-field appearance="outline" class="select-field">
-                    <mat-select placeholder="All Roles">
-                        <mat-option value="all">All Members</mat-option>
-                        <mat-option value="active">Active</mat-option>
-                        <mat-option value="inactive">Inactive</mat-option>
-                    </mat-select>
-                </mat-form-field>
-            </div>
+            <select>
+                <option value="" selected disabled>All Roles</option>
+                <option value="admin">Admin</option>
+                <option value="member">Member</option>
+                <option value="viewer">Viewer</option>
+                <option value="contributor">Contributor</option>
+            </select>
         </div>
 
+        <!-- team members section -->
+        <mat-list class="team-member-list">
+            <div *ngFor="let user of users;" class="p-0">
+                <mat-list-item class="member-item p-0">
 
+                    <div class="team-member">
+                        <div class="member-profile">
+                            <div class="avatar-circle" [ngStyle]="{'background-color': user.color}">
+                                {{ user.initials }}
+                            </div>
+                            <div class="member-details">
+                                <div class="member-name fw-medium">{{ user.name }}</div>
+                                <div class="member-designation text-secondary text-sm">{{ user.designation }}</div>
+                            </div>
+                        </div>
+
+                        <div class="member-actions">
+                            <!-- (green dot + Active text). -->
+                            <div class="member-status">
+                                <span class="status-dot"></span>
+                                <span>Active</span>
+                            </div>
+
+                            <button mat-icon-button>
+                                <mat-icon>more_vert</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+
+                </mat-list-item>
+            </div>
+        </mat-list>
     </div>
-
+</div>

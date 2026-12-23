@@ -1,0 +1,248 @@
+.navigation {
+    width: 100%;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 10px;
+    gap: 12px;
+}
+
+/* Search box */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 45%;
+    height: 36px;
+    padding: 0 12px;
+    background-color: #F1F5F9;
+    border-radius: 7px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    min-width: 0;
+    font-size: 11px;
+    color: #333;
+}
+
+.search-box mat-icon {
+    font-size: 17px;
+    width: 17px;
+    height: 17px;
+    color: #85859a;
+    flex-shrink: 0;
+}
+
+.search-box input::placeholder {
+    color: #9999a8;
+
+}
+
+.search-box:focus-within {
+    background-color: #fff;
+    box-shadow: 0 0 0 1px #a78bfa;
+}
+
+/* Notification */
+.notification-icon {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.notification-icon mat-icon {
+    font-size: 21px;
+    color: #62628e;
+}
+
+/* Profile */
+.profile-icon {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 50%;
+    background-color: #62628e;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+
+.integrations-container {
+    padding: 20px;
+}
+
+/* Page Heading */
+.integration-header {
+    margin-bottom: 24px;
+}
+
+.integration-header h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.integration-header p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Cards Layout */
+.integration-row {
+    row-gap: 20px;
+}
+
+/* Integration Card */
+.integration-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    min-height: 190px;
+    padding: 22px 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.2s ease;
+}
+
+.integration-card:hover {
+    border-color: #c4b5fd;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Logo */
+.integration-logo {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.integration-logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+/* Name */
+.integration-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+/* Status */
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #16a34a;
+    margin-bottom: 10px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* Buttons */
+.integration-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.integration-actions button {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 15px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.connect-btn {
+    background: #635bdb;
+    color: white;
+}
+
+.connect-btn:hover {
+    background: #5145cd;
+}
+
+.manage-btn {
+    background: #ede9fe;
+    color: #635bdb;
+}
+
+.manage-btn:hover {
+    background: #ddd6fe;
+}
+
+.disconnect-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.disconnect-btn:hover {
+    background: #fecaca;
+}
+
+/* Mobile */
+@media screen and (max-width: 575px) {
+
+    .integrations-container {
+        padding: 12px;
+    }
+
+    .integration-header h2 {
+        font-size: 23px;
+    }
+
+    .integration-card {
+        min-height: 165px;
+        padding: 16px 10px;
+    }
+
+}
+
+/* Tablet */
+@media screen and (min-width: 576px) and (max-width: 991px) {
+
+    .integration-card {
+        min-height: 180px;
+    }
+
+}

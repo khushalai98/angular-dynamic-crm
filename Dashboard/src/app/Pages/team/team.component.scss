@@ -23,7 +23,6 @@
     border-radius: 7px;
     transition: all 0.3s ease;
     flex-shrink: 0;
-   
 }
 
 .search-box input {
@@ -86,19 +85,6 @@
     flex-shrink: 0;
 }
 
-.invite-member-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.team-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-}
-
 .team-header {
     margin-top: 30px;
 }
@@ -113,14 +99,23 @@
     border-radius: 7px;
 }
 
-.example-container mat-form-field + mat-form-field {
-  margin-left: 8px;
+.team-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
 }
 
-.all-roles{
+.invite-member-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.select-field{
     margin-top: 30px;
     width: 100%;
-    min-height: 60px;
+    min-height: 30px;
     display: flex;
     align-items: center;
     padding: 8px 12px;
@@ -129,13 +124,12 @@
     gap: 12px;
 }
 
-
-.member-toolbar {
+//search-bar + all-roles section 
+.member-toolbar{
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    margin-top: 20px;
 }
 
 .search-box {
@@ -166,3 +160,91 @@
     width: 100%;
 }
 
+// Team-Member-Section-Style
+
+.member-item {
+  min-height: 65px; // or adjust up/down (e.g., 56px, 65px, 72px)
+  height: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.team-member{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+}
+
+/* circular avatar for initials */
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 400;
+  font-size: 14px;
+  color: #29243A;
+  flex-shrink: 0;
+  padding: 8;
+}
+
+.member-name{
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.member-designation{
+    font-size: 12px;
+    color: #85859a;
+}
+
+.member-profile{
+    display:flex;
+    align-items: center;
+}
+
+.member-details{
+    padding: 8px;
+}
+
+.member-actions{
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+}
+
+// green dot with active text
+.member-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 100px;
+    font-size: 13px;
+    color: #000000;
+    margin-right: 50px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #22A45A;
+}
+
+select {
+  width: 150px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #E5E7EB;
+  border-radius: 7px;
+  outline: none;
+  background-color: white;
+  font-size: 12px;
+  cursor: pointer;
+}

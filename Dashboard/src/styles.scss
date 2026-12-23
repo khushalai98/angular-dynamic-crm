@@ -1,6 +1,5 @@
 @use '@angular/material' as mat;
 
-
 /* DARK THEME */
 html.dark-theme,
 html.dark-theme body {
@@ -46,12 +45,6 @@ html.dark-theme .mat-mdc-menu-item .mat-icon {
   color: #ffffff;
 }
 
-
-
-
-
-
-
 @include mat.core();
 
 // Define the theme object.
@@ -95,7 +88,6 @@ $Dashboard-theme: mat.define-theme((
  .billing-list-item {
     height: auto !important;
  }
-
 
 .plan-icon{
   display: flex;

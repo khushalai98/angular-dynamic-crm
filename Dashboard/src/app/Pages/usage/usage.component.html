@@ -1,0 +1,40 @@
+<div class="container-fluid mt-4">
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="chart-container">
+            <h3>Workspace Usage</h3>
+
+            <div class="chart-box">
+                <canvas #usageChart></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+
+        <div class="top-projects">
+
+            <h3>Top Projects</h3>
+
+            <div class="project-item" *ngFor="let project of projects">
+
+                <div class="project-left">
+
+                    <span class="project-number">
+                        {{ project.id }}
+                    </span>
+
+                    <span class="project-name">
+                        {{ project.name }}
+                    </span>
+
+                </div>
+
+                <span class="project-percentage">
+                    {{ project.percentage }}%
+                </span>
+
+            </div>
+        </div>
+    </div>
+
+    </div>

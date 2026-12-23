@@ -1,0 +1,40 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="navigation">
+            <div class="search-box">
+                <mat-icon>search</mat-icon>
+                <input placeholder="Search anything..." />
+            </div>
+
+            <div class="notification-icon">
+                <mat-icon>notifications_none</mat-icon>
+            </div>
+
+            <div class="profile-icon">
+                A
+            </div>
+        </div>
+
+        <div class="row team-header mt-4">
+            <div class="col-6 team-info">
+                <h2 class="team-title">Reports</h2>
+                <p class="team-description mat-body-medium text-secondary">
+                    View detailed reports and exports data
+                </p>
+            </div>
+
+            <div class="col-6 last-month">
+                <select [(ngModel)]="selectedPeriod" (change)="updatePeriod()">
+                    <option value="3">Last 3 months</option>
+                    <option value="6">Last 6 months</option>
+                    <option value="12">Last 12 months</option>
+                </select>
+            </div>
+        </div>
+
+        <app-navreport></app-navreport>
+        <!-- instead of app-navreport we add router-outlet -->
+        <router-outlet class="mt-2" (activate)="onActivate($event)"></router-outlet>
+
+    </div>
+</div>

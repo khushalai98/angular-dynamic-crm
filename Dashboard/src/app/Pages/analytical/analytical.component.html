@@ -1,0 +1,92 @@
+<div class="container-fluid dashboard-container">
+
+     <div class="row">
+        <div class="navigation">
+            <div class="search-box">
+                <mat-icon>search</mat-icon>
+                <input placeholder="Search anything..." />
+            </div>
+
+            <div class="notification-icon">
+                <mat-icon>notifications_none</mat-icon>
+            </div>
+
+            <div class="profile-icon">
+                A
+            </div>
+        </div>
+    </div>
+    
+     <div class="row analytical-header mt-4">
+        <div class="col-6 team-info">
+            <h2 class="team-title">Analytical Overview</h2>
+            <p class="team-description mat-body-medium text-secondary">
+                Tracl your progress and performance
+            </p>
+        </div>
+
+        <div class="col-6 last-days">
+            <select [(ngModel)]="selectedPeriod" (change)="updatePeriod()">
+                <option [ngValue]="7">Last 7 days</option>
+                <option [ngValue]="14">Previous 7 days (8–14 days)</option>
+                <option [ngValue]="21">Previous 7 days (15–21 days)</option>
+                <option [ngValue]="30">Previous 9 days (22–30 days)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row g-3">
+
+        <div class="col-12 col-md-4">
+            <div class="stat-card">
+                <p>Total Users</p>
+                <h3>12.5K</h3>
+                <span>+12.5% from last month</span>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="stat-card">
+                <p>Projects</p>
+                <h3>243</h3>
+                <span>+8.2% from last month</span>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="stat-card">
+                <p>Uptime</p>
+                <h3>98.6%</h3>
+                <span>+2.4% from last month</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-3 mt-2">
+
+        <div class="col-12 col-lg-8">
+            <div class="chart-card">
+                <h4>User Growth</h4>
+                <div class="chart-container">
+                    <canvas #userGrowthCanvas></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="chart-card">
+                <h4>Traffic Sources</h4>
+                <div class="chart-container">
+                    <canvas #trafficCanvas></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+   
+
+</div>

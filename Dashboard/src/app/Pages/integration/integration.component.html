@@ -1,0 +1,79 @@
+<div class="container-fluid integrations-container">
+    <div class="row">
+        <div class="navigation">
+            <div class="search-box">
+                <mat-icon>search</mat-icon>
+                <input placeholder="Search anything..." />
+            </div>
+
+            <div class="notification-icon">
+                <mat-icon>notifications_none</mat-icon>
+            </div>
+
+            <div class="profile-icon">
+                A
+            </div>
+        </div>
+
+        <div class="row team-header mt-4">
+            <div class="col-6 team-info">
+                <h2 class="team-title">Integration</h2>
+                <p class="team-description mat-body-medium text-secondary">
+                    connect your favourite tools
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Integration Cards -->
+    <div class="row integration-row">
+
+        <div class="col-12 col-sm-6 col-lg-4" *ngFor="let integration of integrations">
+
+            <div class="integration-card">
+
+                <!-- Logo -->
+                <div class="integration-logo">
+                    <img
+  [src]="integration.logo"
+  [alt]="integration.name">
+                </div>
+
+                <!-- Integration Name -->
+                <h4>{{ integration.name }}</h4>
+
+                <!-- Connection Status -->
+                <div class="connection-status" *ngIf="integration.connected">
+                    <span class="status-dot"></span>
+                    Connected
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="integration-actions">
+
+                    <button *ngIf="!integration.connected" class="connect-btn"
+                        (click)="connectIntegration(integration)">
+                        Connect
+                    </button>
+
+                    <ng-container *ngIf="integration.connected">
+
+                        <button class="manage-btn" (click)="manageIntegration(integration)">
+                            Manage
+                        </button>
+
+                        <button class="disconnect-btn" (click)="disconnectIntegration(integration)">
+                            Disconnect
+                        </button>
+
+                    </ng-container>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

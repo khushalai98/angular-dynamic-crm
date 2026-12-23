@@ -44,12 +44,14 @@
   border-radius: 50%;
   border: 1px solid #e2e8f0;
   background-color: #ffffff;
+    // background-color: #155f7c;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 400;
   font-size: 14px;
   color: #475569;
+    // color: #e73f16;
   flex-shrink: 0;
   padding: 8;
 }
@@ -84,6 +86,7 @@
   color: #111827;
   scroll-margin-top: 40px;
 }
+
 
 // /* Responsive adjustments for mobile screens (e.g. 320px) */
 // @media screen and (max-width: 480px) {

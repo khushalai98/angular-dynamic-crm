@@ -35,8 +35,6 @@ import { MatIconModule } from '@angular/material/icon';
     MatCardModule,
     MatIconModule,
     
-
-
   ],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss'
