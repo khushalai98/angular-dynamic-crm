@@ -15,6 +15,7 @@ import { MembersComponent } from './Pages/members/members.component';
 import { IntegrationComponent } from './Pages/integration/integration.component';
 
 import { AnalyticalComponent } from './Pages/analytical/analytical.component';
+import { AnalyticsComponent } from './analytics/analytics.component';
 export const routes: Routes = [
 
     {
@@ -73,7 +74,7 @@ export const routes: Routes = [
                 path: 'analytical', component: AnalyticalComponent
             },
 
-            {
+           {
                 path: 'analytics', component: AnalyticsComponent
             },
         ]
