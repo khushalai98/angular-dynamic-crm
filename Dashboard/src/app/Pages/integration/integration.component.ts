@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { SharedModule } from '../../shared/shared.module';
 
-
 interface Integration {
   id: number;
   name: string;
@@ -68,5 +67,5 @@ export class IntegrationComponent {
   manageIntegration(integration: Integration): void {
     alert('Managing ' + integration.name);
   }
- 
+
 }

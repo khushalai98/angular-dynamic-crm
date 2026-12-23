@@ -79,7 +79,7 @@ export class UsageComponent implements AfterViewInit, OnDestroy {
     { id: 3, name: 'Mobile App', percentage: 22 },
     { id: 4, name: 'Others', percentage: 18 }
   ];
-
+  
 
   selectedPeriod = '6';
 

@@ -72,6 +72,10 @@ export const routes: Routes = [
             {
                 path: 'analytical', component: AnalyticalComponent
             },
+
+            {
+                path: 'analytics', component: AnalyticsComponent
+            },
         ]
     },
 
