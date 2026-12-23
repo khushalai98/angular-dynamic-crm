@@ -1,0 +1,77 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-8 col-md-8 col-12">
+            <h3 id="h3">Project</h3>
+            <p id="para">Manage all yours projects in one place</p>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <button mat-raised-button class="btn" (click)="openForm()">+ New Project</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 col-md-12 col-12">
+
+        </div>
+        <div class="col-lg-4 col-md-12 col-12">
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4 col-md-6 col-12" *ngFor="let project of projects">
+            <div class="card project-card" (click)="openprojectdetails(project)">
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ project.projectName }}
+                    </h5>
+                    <hr id="hr">
+
+                    <p class="card-text">
+                        {{ project.description }}
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ project.category }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="status-badge" [ngClass]="project.status.toLowerCase()">
+
+                            {{ project.status }}
+
+                        </span>
+                    </p>
+
+                    <!-- <strong>Status History:</strong>
+
+                    <div *ngFor="let history of project.statusHistory">
+                        <p class="status-date">
+                            <span class="status-badge" [ngClass]="history.status.toLowerCase()">
+                                {{ history.status }}
+                            </span>
+
+                            {{ history.date | date:'dd-MM-yyyy, hh:mm a' }}
+                        </p>
+                    </div> -->
+                </div>
+
+            </div>
+        </div>
+
+        <div *ngIf="projects.length === 0" class="text-center mt-5">
+
+            <h5>No Projects Found!</h5>
+            <p>Click on New Project to create your first project.</p>
+
+        </div>
+
+
+
+    </div>
+</div>

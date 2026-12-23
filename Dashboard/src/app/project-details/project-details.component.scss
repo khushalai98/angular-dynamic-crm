@@ -1,0 +1,63 @@
+.container-fluid {
+    padding: 20px;
+}
+
+#h3 {
+    background-color: blueviolet;
+    color: white;
+    padding: 15px;
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+}
+
+#hr {
+    // border-top: 2px solid #673ab7;
+    border-bottom: 2px solid #7134da;
+    opacity: 1px;
+}
+
+#projectname {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    color: #673ab7;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #673ab7;
+    padding-bottom: 10px;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+/* Active - Green */
+.active {
+    background-color: #d1fae5;
+    color: #047857;
+}
+
+/* Inactive - Blue */
+.inactive {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Paused - Orange */
+.paused {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+/* Draft - Gray */
+.draft {
+    background-color: #e5e7eb;
+    color: #374151;
+}

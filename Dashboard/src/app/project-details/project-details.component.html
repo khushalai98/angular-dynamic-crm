@@ -1,0 +1,75 @@
+<div class="container-fluid">
+
+    <h3 id="h3">Project Details</h3>
+
+    <h5 id="projectname">{{ project.projectName }}</h5>
+
+    <p>
+        <strong>Description:</strong>
+        {{ project.description }}
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        {{ project.category }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        <span class="status-badge" [ngClass]="project.status.toLowerCase()">
+
+            {{ project.status }}
+
+        </span>
+    </p>
+
+    <p>
+        <strong>Members:</strong>
+        {{ project.members }}
+    </p>
+
+    <p>
+        <strong>Start Date:</strong>
+        {{ project.startDate | date:'dd-MM-yyyy' }}
+    </p>
+
+    <p>
+        <strong>End Date:</strong>
+        {{ project.endDate | date:'dd-MM-yyyy' }}
+    </p>
+
+    <p>
+        <strong>Created At:</strong>
+        {{ project.createdAt | date:'dd-MM-yyyy, hh:mm a' }}
+    </p>
+
+    <hr>
+
+    <h5>Status History</h5>
+
+    <div *ngFor="let history of project.statusHistory">
+        <p>
+            {{ history.status }} -
+            {{ history.date | date:'dd-MM-yyyy, hh:mm a' }}
+        </p>
+    </div>
+
+    <hr id="hr">
+
+    <div class="d-flex justify-content-end gap-2">
+
+        <button mat-raised-button color="primary" (click)="editProject()">
+            Edit
+        </button>
+
+        <button mat-raised-button color="warn" (click)="deleteProject()">
+            Delete
+        </button>
+
+        <button mat-button mat-dialog-close>
+            Close
+        </button>
+
+    </div>
+
+</div>

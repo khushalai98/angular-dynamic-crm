@@ -1,0 +1,526 @@
+/* Small Mobile Devices (up to 320px) */
+@media screen and (max-width: 320px) {
+    #h3 {
+        margin-top: 40px;
+        font-family: sans-serif;
+        font-weight: 500;
+    }
+
+    .btn {
+        margin-top: 30px;
+        margin-bottom: 30px;
+        color: white;
+        background-color: rgb(144, 60, 222);
+    }
+
+    .card {
+        margin: 10px 10px;
+        border: 1px solid #c1c2c6;
+        border-radius: 15px;
+        background: #F5F3FF;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    #hr {
+        border: 0;
+        border-top: 1px solid rgb(138, 43, 226);
+        opacity: 1;
+    }
+     .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .active {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .inactive {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+    .draft {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .paused {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+    .card-title{
+        color: rgb(138, 43, 226);
+    }
+}
+
+/* Medium Mobile Devices (321px to 480px) */
+@media screen and (min-width: 321px) and (max-width: 480px) {
+    #h3 {
+        margin-top: 40px;
+        font-family: sans-serif;
+        font-weight: 500;
+    }
+
+    .btn {
+        margin-top: 30px;
+        margin-bottom: 30px;
+        color: white;
+        background-color: rgb(144, 60, 222);
+    }
+
+    .card {
+        margin: 10px 10px;
+        border: 1px solid #e8eaf0;
+        border-radius: 15px;
+        background: #F5F3FF;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    #hr {
+        border: 0;
+        border-top: 1px solid rgb(138, 43, 226);
+        opacity: 1;
+    }
+     .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .active {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .inactive {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+    .draft {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .paused {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+    .card-title{
+        color: rgb(138, 43, 226);
+    }
+
+
+
+}
+
+/* Large Mobile Devices (481px to 767px) */
+@media screen and (min-width: 481px) and (max-width: 767px) {
+    #h3 {
+        margin-top: 40px;
+        font-family: sans-serif;
+        font-weight: 500;
+    }
+
+    .btn {
+        margin-top: 30px;
+        background-color: rgb(144, 60, 222);
+    }
+
+    #hr {
+        border: 0;
+        border-top: 1px solid rgb(138, 43, 226);
+        opacity: 1;
+    }
+     .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .active {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .inactive {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+    .draft {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .paused {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+    .card-title{
+        color: rgb(138, 43, 226);
+    }
+}
+
+/* Small Tablets (768px to 1024px) */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    #h3 {
+        margin-top: 40px;
+        font-family: sans-serif;
+        font-weight: 500;
+    }
+
+    .btn {
+        margin-top: 50px;
+        color: white;
+        margin-right: -20px;
+        background-color: rgb(144, 60, 222);
+    }
+
+    .card {
+        margin: 10px 10px;
+        border: 1px solid #e8eaf0;
+        border-radius: 15px;
+        height: auto;
+        background: #F5F3FF;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    #hr {
+        border: 0;
+        border-top: 1px solid rgb(138, 43, 226);
+        opacity: 1;
+    }
+     .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .active {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .inactive {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+    .draft {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .paused {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+    .card-title{
+        color: rgb(138, 43, 226);
+    }
+}
+
+/* Large Tablets (1025px to 1280px) */
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+    #h3 {
+        margin-top: 40px;
+        font-family: sans-serif;
+        font-weight: 500;
+    }
+
+    .btn {
+        margin-top: 50px;
+        margin-left: 120px;
+        color: white;
+        background-color: rgb(144, 60, 222);
+    }
+
+    #hr {
+        border: 0;
+        border-top: 1px solid rgb(138, 43, 226);
+        opacity: 1;
+    }
+     .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .active {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .inactive {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+    .draft {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .paused {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+    .card-title{
+        color: rgb(138, 43, 226);
+    }
+}
+
+/* Small Laptops (1281px to  1366px) */
+@media screen and (min-width: 1281px) and (max-width: 1366px) {
+    #h3 {
+        margin-top: 40px;
+        font-family: sans-serif;
+        font-weight: 500;
+    }
+
+    .btn {
+        margin-top: 50px;
+        margin-left: 20px;
+        background-color: rgb(144, 60, 222);
+        color: white;
+    }
+
+    .card {
+        margin: 10px 10px;
+        border: 1px solid #e8eaf0;
+        border-radius: 15px;
+        height: auto;
+        background: #F5F3FF;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    #hr {
+        border: 0;
+        border-top: 1px solid rgb(138, 43, 226);
+        opacity: 1;
+    }
+     .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .active {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .inactive {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+    .draft {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .paused {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+    .card-title{
+        color: rgb(138, 43, 226);
+    }
+}
+
+/* Medium Laptops (1367px to  1600px) */
+@media screen and (min-width: 1367px) and (max-width: 1600px) {
+    #h3 {
+        margin-top: 40px;
+        font-family: sans-serif;
+        font-weight: 500;
+    }
+
+    .btn {
+        margin-top: 50px;
+        margin-left: 180px;
+        color: white;
+        background-color: rgb(144, 60, 222);
+    }
+
+    .card {
+        margin: 10px 10px;
+        border: 1px solid #e8eaf0;
+        border-radius: 15px;
+        height: auto;
+        background: #F5F3FF;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    #hr {
+        border: 0;
+        border-top: 1px solid rgb(138, 43, 226);
+        opacity: 1;
+    }
+     .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .active {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .inactive {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+    .draft {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .paused {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+    .card-title{
+        color: rgb(138, 43, 226);
+    }
+}
+
+/* Large Laptops (16 to 17 inches) */
+@media screen and (min-width: 1601px) and (max-width: 1920px) {
+    #h3 {
+        margin-top: 40px;
+        font-family: sans-serif;
+        font-weight: 500;
+    }
+
+    .btn {
+        margin-top: 50px;
+        margin-left: 180px;
+        color: white;
+        background-color: rgb(144, 60, 222);
+    }
+
+    .card {
+        margin: 10px 10px;
+        border: 1px solid #e8eaf0;
+        border-radius: 15px;
+        height: auto;
+        background: #F5F3FF;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    #hr {
+        border: 0;
+        border-top: 1px solid rgb(138, 43, 226);
+        opacity: 1;
+    }
+     .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .active {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .inactive {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+    .draft {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .paused {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+    .card-title{
+        color: rgb(138, 43, 226);
+    }
+}
+
+/* Extra Large Screens (18 inches and above) */
+@media screen and (min-width: 1921px) {
+    #h3 {
+        margin-top: 40px;
+        font-family: sans-serif;
+        font-weight: 500;
+    }
+
+    .btn {
+        margin-top: 50px;
+        margin-left: 450px;
+        color: white;
+        background-color: rgb(144, 60, 222);
+    }
+
+    .card {
+        margin: 10px 10px;
+        border: 1px solid #e8eaf0;
+        border-radius: 15px;
+        height: auto;
+        background: #F5F3FF;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    #hr {
+        border: 0;
+        border-top: 1px solid rgb(138, 43, 226);
+        opacity: 1;
+    }
+
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .active {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .inactive {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+    .draft {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .paused {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+    .card-title{
+        color: rgb(138, 43, 226);
+    }
+}
